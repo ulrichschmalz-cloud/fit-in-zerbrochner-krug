@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scherbengericht: Das Spiel zu Kleists „Der zerbrochne Krug“</title>
+<meta name="author" content="Ulrich Schmalz, StD">
+<meta name="description" content="Literaturspiel in acht Kapiteln zu Heinrich von Kleists Der zerbrochne Krug für Oberstufe und Grundstudium.">
+<style>
+:root{--nacht:#14213a;--nacht2:#1e3054;--schnee:#edf2f8;--glasur:#fbfcfe;--delft:#24508f;--hell:#6f96cc;--siegel:#a8321f;--kerze:#e0a33a;--tinte:#1a2233;--grau:#56627a;--linie:#c9d5e6;--gut:#2f6b45;
+--titel:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--text:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--schwung:"Segoe Script","Snell Roundhand","Brush Script MT","Apple Chancery",cursive}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.55 var(--text);color:var(--tinte);background:var(--schnee)}
+button,textarea,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--titel);line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(1.6rem,4vw,2.3rem)}h3{font-size:1.25rem}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--delft)}
+:focus-visible{outline:3px solid var(--kerze);outline-offset:3px;border-radius:4px}
+.weg{display:none!important}
+.kopf{position:sticky;top:0;z-index:5;background:var(--nacht);color:#fff;display:flex;gap:.3rem 1rem;align-items:center;padding:.5rem clamp(16px,4vw,40px);flex-wrap:wrap}
+.kopf b{font-family:var(--titel);font-size:1.15rem;margin-right:auto}
+.kopf button{background:none;border:0;color:#d7e2f3;padding:.45rem .55rem;cursor:pointer;border-radius:6px}
+.kopf button:hover{background:var(--nacht2);color:#fff}
+main{max-width:1060px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(16px,4vw,40px) 70px}
+.start{background:var(--nacht);color:#fff;margin:0;padding:clamp(28px,6vw,70px) clamp(16px,4vw,40px)}
+.start>div{max-width:1060px;margin:auto;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.start h1{font-size:clamp(2.6rem,8vw,5.2rem);margin:0 0 .15em;letter-spacing:-.01em}
+.start .u{font-family:var(--titel);font-size:clamp(1.1rem,2.6vw,1.45rem);color:#cfdcf0;font-style:italic}
+.start svg{width:100%;height:auto;max-height:420px}
+.start p{color:#d7e2f3}
+@media(max-width:760px){.start>div{grid-template-columns:1fr}.start svg{max-height:270px}}
+.knopf{background:var(--siegel);color:#fff;border:0;border-radius:8px;padding:.75rem 1.25rem;font-weight:600;cursor:pointer;min-height:46px}
+.knopf:hover{background:#8d2817}.knopf[disabled]{background:#9aa5b8;cursor:not-allowed}
+.knopf.leise{background:transparent;color:var(--delft);box-shadow:inset 0 0 0 2px var(--delft)}
+.knopf.leise:hover{background:#dfe9f6}
+.start .knopf.leise{color:#fff;box-shadow:inset 0 0 0 2px var(--hell)}.start .knopf.leise:hover{background:var(--nacht2)}
+.reihe{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rollen{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:18px 0 26px}
+.rolle{background:var(--glasur);border:2px solid var(--linie);border-radius:12px;padding:16px;text-align:left;cursor:pointer;display:block;width:100%}
+.rolle b{font-family:var(--titel);font-size:1.25rem;display:block}
+.rolle i{color:var(--grau);font-size:.92rem;display:block;margin-bottom:.4em}
+.rolle span{font-size:.93rem;display:block}
+.rolle[aria-checked=true]{border-color:var(--siegel);box-shadow:0 0 0 3px #a8321f33}
+.rolle svg{width:44px;height:44px;float:right}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:600;padding:0;margin-bottom:8px}
+label.wahl{display:flex;gap:.6em;align-items:flex-start;margin:.3em 0;max-width:68ch}
+label.wahl input{margin-top:.35em;width:18px;height:18px;flex:none}
+.karte-weg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:34px}
+@media(max-width:860px){.karte-weg{grid-template-columns:1fr}.krugplatz{order:-1;max-width:240px;margin:auto}}
+.krugplatz{position:sticky;top:70px;align-self:start;text-align:center}
+.krugplatz svg{width:100%;height:auto}.scherbe{opacity:0;transform:translate(0,-26px) rotate(3deg);transform-origin:center;transition:opacity .7s,transform .9s cubic-bezier(.3,1.4,.5,1)}
+.scherbe.da{opacity:1;transform:none}
+.spur{list-style:none;margin:0;padding:0;position:relative}
+.spur li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:stretch}
+.tritt{position:relative}.tritt:before{content:"";position:absolute;left:31px;top:0;bottom:0;border-left:2px dotted var(--hell)}
+.spur li:first-child .tritt:before{top:50%}.spur li:last-child .tritt:before{bottom:50%}
+.tritt svg{position:absolute;top:50%;left:12px;width:40px;height:44px;transform:translateY(-50%);background:var(--schnee)}
+.kapitel{width:100%;text-align:left;background:var(--glasur);border:1px solid var(--linie);border-radius:12px;padding:14px 18px;margin:7px 0;cursor:pointer;display:block}
+.kapitel:hover:not([disabled]){border-color:var(--delft)}
+.kapitel[disabled]{opacity:.6;cursor:not-allowed}
+.kapitel b{font-family:var(--titel);font-size:1.2rem}.kapitel small{color:var(--grau);display:block}
+.kapitel em{float:right;font-style:normal;font-weight:600;color:var(--gut);font-size:.92rem}
+.szene{background:var(--nacht);color:#e8effa;border-radius:14px;padding:clamp(18px,3vw,30px);margin-bottom:22px}
+.szene p{color:inherit}.szene .ich{font-family:var(--titel);font-style:italic;font-size:1.15rem;color:#ffe3ad;margin:0}
+.szene small{color:#b7c9e6}
+.stand{display:flex;gap:16px;align-items:center;margin-bottom:14px;flex-wrap:wrap;font-size:.95rem}
+.vert{flex:1;min-width:180px}.vert div{height:12px;border-radius:6px;background:#d5deeb;overflow:hidden}.vert i{display:block;height:100%;width:0;background:var(--siegel);transition:width .5s}
+.vert span{display:flex;justify-content:space-between}
+.aufgabe{background:var(--glasur);border:1px solid var(--linie);border-radius:14px;padding:clamp(18px,3vw,30px)}
+.aufgabe h3{font-size:1.3rem}
+blockquote{margin:0 0 1em;padding:.2em 0 .2em 1em;border-left:4px solid var(--hell);font-family:var(--titel);font-size:1.18rem;font-style:italic;white-space:pre-line}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--linie);border-radius:9px;padding:12px 14px;margin:9px 0;cursor:pointer;min-height:48px}
+.opt:hover:not([disabled]){border-color:var(--delft)}.opt[aria-pressed=true]{border-color:var(--delft);background:#e3edf9}
+.opt.r{border-color:var(--gut);background:#e6f3ea}.opt.f{border-color:var(--siegel);background:#fbe9e5}.opt[disabled]{cursor:default;opacity:1}
+.opt.halb{opacity:.35;text-decoration:line-through}
+.zu{border-top:1px solid var(--linie);padding:12px 0}.zu q{font-family:var(--titel);font-style:italic;font-size:1.1rem;quotes:none;display:block;white-space:pre-line;margin-bottom:8px}
+.zu select{width:100%;max-width:520px;padding:10px;border:2px solid var(--linie);border-radius:8px;background:#fff}
+.zu.r select{border-color:var(--gut);background:#e6f3ea}.zu.f select{border-color:var(--siegel);background:#fbe9e5}
+.ord{list-style:none;padding:0;margin:0;counter-reset:o}.ord li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--linie);border-radius:9px;padding:8px 10px;margin:7px 0;counter-increment:o}
+.ord li:before{content:counter(o);font-family:var(--titel);font-weight:700;width:1.4em;text-align:center;color:var(--delft)}.ord li span{flex:1}
+.ord button{width:42px;height:42px;border:0;background:#e3edf9;border-radius:7px;cursor:pointer}.ord li.r{border-color:var(--gut)}.ord li.f{border-color:var(--siegel)}
+.rueck{margin-top:18px;padding:16px 18px;border-radius:10px;background:#e8eff9}.rueck b{display:block;font-family:var(--titel);font-size:1.15rem}
+.rueck.gut{background:#e6f3ea}.rueck.schlecht{background:#fbe9e5}.rueck p:last-child{margin:0}
+.uhr{height:8px;background:#d5deeb;border-radius:4px;overflow:hidden;margin-bottom:14px}.uhr i{display:block;height:100%;background:var(--kerze);width:100%}
+textarea{width:100%;min-height:190px;padding:14px;border:2px solid var(--linie);border-radius:9px;background:#fff}
+.erfolg{font-family:var(--schwung);font-size:clamp(1.9rem,6vw,3rem);color:var(--siegel);margin:.4em 0}
+.start .erfolg{color:var(--kerze);font-size:2rem}
+.gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mini{border:0;border-radius:10px;color:#fff;padding:14px;text-align:left;cursor:pointer;min-height:84px}
+.mini small{display:block;opacity:.92}
+.T{background:#24508f}.R{background:#8a2a1b}.G{background:#5b4a8a}.H{background:#1f6a5a}
+.spielkarte{color:#fff;border-radius:16px;padding:clamp(20px,4vw,38px);max-width:680px;margin:0 auto}
+.spielkarte .frage{font-family:var(--titel);font-size:clamp(1.25rem,3.4vw,1.7rem);line-height:1.3}
+.spielkarte .loes{background:#fff;color:var(--tinte);border-radius:10px;padding:16px 18px;margin-top:16px}
+.archiv{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.archiv li{background:var(--glasur);border:1px solid var(--linie);border-radius:10px;padding:14px 16px}.archiv small{color:var(--grau);display:block}
+.hilfe{background:#fff6e3;border-radius:10px;padding:14px 18px;margin-bottom:18px}
+.bib p{font-size:.96rem;padding-left:1.4em;text-indent:-1.4em}
+footer{max-width:1060px;margin:auto;padding:20px clamp(16px,4vw,40px) 50px;color:var(--grau);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.kopf,.nodruck,footer,.start{display:none!important}body{background:#fff}.scherbe.da{opacity:1}}
+.bib p,.archiv li{overflow-wrap:anywhere}
+h1:focus,h2:focus{outline:none}
+</style>
+</head>
+<body>
+<header class="kopf"><b>Scherbengericht</b><button data-go="#start">Start</button><button data-go="#figur">Figur</button><button data-go="#weg">Weg</button><button data-go="#karten">Karten</button><button data-go="#archiv">Archiv</button></header>
+<div id="app"></div>
+<footer>Ulrich Schmalz, StD · Textgrundlage: Heinrich von Kleist, Der zerbrochne Krug (Erstdruck Berlin 1811, gemeinfrei). Rechtliche Hinweise im Spiel sind vereinfacht und ersetzen keine Beratung.</footer>
+<script>
+const D={
+"rollen": [
+{
+"id": "eve",
+"name": "Eve Rull",
+"amt": "Tochter, Verlobte, Zeugin",
+"farbe": "#a63d2f",
+"kraft": "halb",
+"kraftname": "Garnstück",
+"krafttext": "Du weißt mehr, als du sagst: Zwei falsche Antworten fallen weg.",
+"ziel": "Finde heraus, wann Schweigen schützt und wen.",
+"brett": "Zwischen zwei Stationen darfst du einmal eine Karte verdeckt lesen und einer Person deiner Wahl geben."
+},
+{
+"id": "licht",
+"name": "Schreiber Licht",
+"amt": "Gerichtsschreiber mit Ambitionen",
+"farbe": "#2f6f73",
+"kraft": "hinweis",
+"kraftname": "Eignes Blatt",
+"krafttext": "Du hast heimlich mitgeschrieben: Du bekommst einen Hinweis.",
+"ziel": "Bring die Wahrheit ans Licht, und frage dich, wem es nützt.",
+"brett": "Zwischen zwei Stationen darfst du einmal eine Lösung im Manual nachschlagen, bevor ihr antwortet."
+},
+{
+"id": "walter",
+"name": "Gerichtsrat Walter",
+"amt": "Revisor aus Utrecht",
+"farbe": "#1f3f7a",
+"kraft": "zweit",
+"kraftname": "Revision",
+"krafttext": "Du ordnest eine Wiederholung an: Diese Aufgabe darfst du noch einmal lösen.",
+"ziel": "Setze das Gesetz durch, ohne die Ehre des Gerichts über das Recht zu stellen.",
+"brett": "Zwischen zwei Stationen darfst du einmal nach einer falschen Antwort eine zweite zulassen."
+},
+{
+"id": "marthe",
+"name": "Marthe Rull",
+"amt": "Klägerin, Witwe, Krugbesitzerin",
+"farbe": "#8a5a14",
+"kraft": "hinweis",
+"kraftname": "Zunge für jedes Wort",
+"krafttext": "Du redest weiter, bis jemand etwas verrät: Du bekommst einen Hinweis.",
+"ziel": "Verschaffe dem Krug sein Recht, und erkenne, was mit ihm zerbrach.",
+"brett": "Du darfst eine gezogene Karte ablegen und eine neue ziehen."
+},
+{
+"id": "ruprecht",
+"name": "Ruprecht Tümpel",
+"amt": "Beklagter, Bräutigam, bald Soldat",
+"farbe": "#5b4a8a",
+"kraft": "zweit",
+"kraftname": "Türklinke",
+"krafttext": "Du schlägst zweimal zu: Diese Aufgabe darfst du noch einmal lösen.",
+"ziel": "Lerne, der Aussage zu trauen, bevor dein Zorn urteilt.",
+"brett": "Würfelst du eine 6, darfst du die Figur danach noch ein Feld vor- oder zurücksetzen."
+},
+{
+"id": "brigitte",
+"name": "Frau Brigitte",
+"amt": "Zeugin mit Spürsinn",
+"farbe": "#4b6b2f",
+"kraft": "halb",
+"kraftname": "Spur im Schnee",
+"krafttext": "Du folgst der Fährte: Zwei falsche Antworten fallen weg.",
+"ziel": "Trenne, was du gesehen hast, von dem, was du glaubst.",
+"brett": "Auf einem Teufelsspur-Feld siehst du dir zwei Ereigniskarten an und wählst eine."
+}
+],
+"level": [
+{
+"n": 1,
+"titel": "Die dritte Perücke",
+"ort": "Gerichtsstube, früh am Morgen",
+"auf": "1. bis 3. Auftritt",
+"thema": "Exposition, Komik, dramatische Ironie",
+"intro": "Der erste Februar in Huisum, einem Dorf bei Utrecht. Dorfrichter Adam verbindet sich das Bein, sein Gesicht ist zerschunden, seine Perücke verschwunden. Und aus Holla rollt der Revisor heran.",
+"rollen": {
+"eve": "Du stehst noch draußen vor der Tür und hoffst, dass deine Mutter umkehrt.",
+"licht": "Du hältst Adam den Spiegel hin. Es ist nicht nur Hilfsbereitschaft.",
+"walter": "Dein Wagen ist entzweigegangen. Du wartest im Wirtshaus auf den Schmied und denkst an den Richter von Holla.",
+"marthe": "Du trägst die Scherben im Arm und übst deine Klage.",
+"ruprecht": "Du hast kaum geschlafen. Deine Hand erinnert sich noch an die Klinke.",
+"brigitte": "Du siehst dir den Schnee unter Marthes Spalier an."
+},
+"tasks": [
+{
+"typ": "zu",
+"f": "Wo ist Adams Perücke? Er erzählt es jedes Mal anders. Ordnen Sie jede Version der Situation zu.",
+"kat": [
+"im Gespräch mit Licht und den Mägden (2. Auftritt)",
+"beim Wein mit Walter (10. Auftritt)",
+"vor versammeltem Gericht (11. Auftritt)"
+],
+"items": [
+[
+"In meine hätt die Katze heute morgen / Gejungt, das Schwein!",
+0
+],
+[
+"Daß bei der Kerze Flamme lichterloh / Mir die Perücke angeht.",
+1
+],
+[
+"Die ich dem Burschen vor acht Tagen gab, / Nach Utrecht sie zum Meister Mehl zu bringen.",
+2
+],
+[
+"Und nahm sie mit dem Hut, auf Ehre, bloß, / Als ich ins Haus trat, aus Versehen ab.",
+0
+]
+],
+"e": "Jede Lüge passt zu ihrem Publikum. Weil Adam die Versionen aber nicht aufeinander abstimmt, überführt ihn am Ende nicht ein Zeuge, sondern die Summe seiner Ausreden.",
+"h": "Katze und Hut gehören zusammen, die Kerze gehört zum Wein.",
+"s": 0
+},
+{
+"typ": "multi",
+"f": "Zwei dieser Aussagen können nicht zugleich wahr sein. Welche beiden?",
+"r": [
+"Magd: „Das Blut mußt ich Euch noch vom Kopfe waschen.“ (über gestern Abend)",
+"Adam: „Heut, Glock halb sechs, verzeiht, am Morgen, früh, / Da ich soeben aus dem Bette stieg.“"
+],
+"w": [
+"Marthe: „Den dritten Februar ist mein Geburtstag; / Heut ist der erste.“",
+"Licht über Walter: „Zu Mittag treff er doch ohnfehlbar ein.“"
+],
+"e": "Die Magd hat schon am Vorabend Blut abgewaschen. Der Sturz am Morgen kann also nicht die Ursache der Wunden sein. Das Publikum weiß damit früh mehr als Walter.",
+"z": null,
+"h": "Es geht um den Zeitpunkt der Verletzung.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Licht spottet über Adams „lockern Ältervater“. Auf wen spielt er an?",
+"r": [
+"auf den biblischen Adam und seinen Sündenfall"
+],
+"w": [
+"auf Adams Vorgänger im Richteramt von Huisum",
+"auf Adams Großvater, einen Kapitän der Ostindienflotte",
+"auf den antiken König Ödipus mit dem Schwellfuß"
+],
+"e": "Der Name ist Programm: Adam ist „gefallen“, und zwar im doppelten Sinn. Kleist macht aus dem Sündenfall einen Kriminalfall.",
+"z": "Ihr stammt von einem lockern Ältervater, / Der so beim Anbeginn der Dinge fiel,",
+"h": "„Beim Anbeginn der Dinge“: Welches Buch erzählt davon?",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Adam träumt, er sitze auf dem Richtstuhl und verurteile sich dort selbst. Was leistet dieser Traum für das Drama?",
+"r": [
+"Er nimmt die Grundsituation des Stücks vorweg: Richter und Täter sind eine Person."
+],
+"w": [
+"Er bereitet Adams Geständnis vor, das er im letzten Auftritt freiwillig ablegt.",
+"Er zeigt, dass Adam unter dem Einfluss von Licht seine Erinnerung verloren hat.",
+"Er verrät, dass Walter den Täter schon vor Beginn der Verhandlung kennt."
+],
+"e": "Der Traum ist Vorausdeutung und Kern des Spiels zugleich. Wie Ödipus muss Adam einen Täter suchen, der er selbst ist. Nur weiß Adam es von Anfang an.",
+"z": "Und schleppte vor den Richtstuhl mich; und ich, / Ich säße gleichwohl auf dem Richtstuhl dort,",
+"h": "Wer sitzt im Traum auf welchem Platz?",
+"s": 0,
+"t": 0
+},
+{
+"typ": "multi",
+"f": "Was macht den Besuch des Gerichtsrats für Adam gefährlich?",
+"r": [
+"Walter prüft Kassen und Registraturen.",
+"In Holla hat Walter Richter und Schreiber ihres Amtes enthoben.",
+"Der alte, bequeme Revisor Wachholder kommt nicht mehr."
+],
+"w": [
+"Walter hat einen Haftbefehl gegen Adam in der Tasche.",
+"Walter ist mit Eve Rull verwandt."
+],
+"e": "Von einem Haftbefehl ist keine Rede. Walter soll nur „sehn“, nicht strafen. Bedrohlich ist er, weil er sich nicht einspannen lässt.",
+"z": null,
+"h": "Lesen Sie Lichts Bericht aus Holla im 1. Auftritt.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Adam bietet seinem Schreiber eine Abmachung an: „Ihr wißt, wie sich zwei Hände waschen können.“ Was weiß er über Licht?",
+"r": [
+"Licht möchte selbst Dorfrichter werden."
+],
+"w": [
+"Licht hat ebenfalls Geld aus der Kasse genommen.",
+"Licht ist heimlich mit Eve verlobt.",
+"Licht hat in Holla gegen Adam ausgesagt."
+],
+"e": "Licht hat ein eigenes Interesse an Adams Sturz. Wahrheit kommt hier nicht allein durch Wahrheitsliebe ans Licht, sondern auch durch Ehrgeiz.",
+"z": "Ihr wollt auch gern, ich weiß, Dorfrichter werden,",
+"h": "Es geht um einen Karrierewunsch.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Welche Bauform hat das Stück?",
+"r": [
+"analytisches Drama: Die Tat liegt vor Beginn, die Handlung enthüllt sie"
+],
+"w": [
+"Zieldrama: Die Tat geschieht im dritten Akt, der Schluss zeigt die Folgen",
+"Stationendrama: Lose Bilder zeigen den Weg der Hauptfigur",
+"episches Theater: Ein Erzähler unterbricht und kommentiert"
+],
+"e": "Das Muster ist „König Ödipus“. Kleist spielt darauf in seiner Vorrede an, als er den misstrauischen Schreiber auf dem Kupferstich mit Kreon vergleicht.",
+"z": null,
+"h": "Wann zerbricht der Krug: vor oder während der Bühnenhandlung?",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "„Unbildlich hingeschlagen?“ – „Ja, unbildlich.“ Welches sprachliche Verfahren trägt diese Komik?",
+"r": [
+"Wörtliche und übertragene Bedeutung von „Fall“ werden gegeneinander ausgespielt."
+],
+"w": [
+"Ein Dialekt wird durch hochsprachliche Fremdwörter parodiert.",
+"Ein Botenbericht wird durch Mauerschau ersetzt.",
+"Ein Reimwort wird erwartet und bleibt aus."
+],
+"e": "Licht fragt mit doppeltem Boden, Adam rettet sich ins Wörtliche. Der Blankvers wird dabei auf mehrere Sprecher verteilt (Antilabe). Das erzeugt Tempo und Kreuzverhörston.",
+"z": "Unbildlich hingeschlagen?",
+"h": "Wie viele Bedeutungen hat „fallen“?",
+"s": 1,
+"t": 0
+}
+]
+},
+{
+"n": 2,
+"titel": "Recht so jetzt, jetzo so",
+"ort": "Gerichtsstube, Ankunft des Revisors",
+"auf": "4., 5. und 7. Auftritt",
+"thema": "Rechtsvielfalt der Frühen Neuzeit",
+"intro": "„Ich kann Recht so jetzt, jetzo so erteilen.“ In Huisum gilt, was Adam gerade braucht: Ortsbrauch, Kaiserrecht, Gesetz oder Kirche. Wer dieses Durcheinander beherrscht, beherrscht das Dorf.",
+"rollen": {
+"eve": "Du merkst: Niemand hier weiß genau, welche Regel gilt. Außer dem, der sie auslegt.",
+"licht": "Du kennst die Vorschriften besser als dein Chef. Noch schweigst du.",
+"walter": "Du willst Ordnung. Aber wie viel darfst du in ein laufendes Verfahren eingreifen?",
+"marthe": "Dir ist gleich, nach welchem Recht. Hauptsache, jemand urteilt.",
+"ruprecht": "Du bist Beklagter, und der Richter kann dich nicht leiden.",
+"brigitte": "Vom Gesetz verstehst du wenig. Von Nachbarn viel."
+},
+"tasks": [
+{
+"typ": "zu",
+"f": "Welche Ordnung wird hier angerufen? Ordnen Sie zu.",
+"kat": [
+"Ortsbrauch und altes Herkommen",
+"staatliches Gesetz",
+"Naturrecht der Gelehrten",
+"Kirche"
+],
+"items": [
+[
+"Statuten, eigentümliche, in Huisum, / Nicht aufgeschriebene, muß ich gestehn,",
+0
+],
+[
+"Recht hier nach den Gesetzen zu erteilen;",
+1
+],
+[
+"Und alles liest, ich weiß, den Pufendorf;",
+2
+],
+[
+"Im Haag bei der Synode anzufragen",
+3
+],
+[
+"Seit Kaiser Karl dem Fünften schon besteht:",
+0
+],
+[
+"Am nächsten Sonntag reuig Buße tun?",
+3
+]
+],
+"e": "Mindestens vier Ordnungen überlagern sich. Historiker sprechen von Rechtspluralismus. Er war in der Frühen Neuzeit der Normalfall, nicht die Ausnahme.",
+"h": "„Nicht aufgeschrieben“ und „seit Kaiser Karl“ meinen beide das Herkommen.",
+"s": 0
+},
+{
+"typ": "mc",
+"f": "Walter sagt über die Vorschriften: „Es sind zu viel, man wird sie sichten müssen.“ Was kritisiert er?",
+"r": [
+"die unübersichtliche Menge nebeneinander geltender Regeln"
+],
+"w": [
+"die zu milde Bestrafung einfacher Vergehen",
+"den Einfluss der Universität Utrecht auf die Gerichte",
+"die Abschaffung der alten Kirchenstrafen"
+],
+"e": "Walter vertritt das Programm der aufgeklärten Rechtsreform: sichten, ordnen, vereinheitlichen. Adam antwortet mit dem Bild vom großen Sieb und der vielen Spreu.",
+"z": "Es sind zu viel, man wird sie sichten müssen.",
+"h": "Was tut man, wenn man etwas „sichtet“?",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Adam fragt, ob er den Prozess nach den Formalitäten führen soll oder so, „Wie er in Huisum üblich ist“. Warum ist das ein geschickter Zug?",
+"r": [
+"Er schiebt Walter später die Verantwortung für sein regelloses Verfahren zu."
+],
+"w": [
+"Er gewinnt damit einen Tag Aufschub für die Kassenprüfung.",
+"Er zwingt Marthe damit, ihre Klage zurückzuziehen und schriftlich neu einzureichen.",
+"Er kann Licht damit vom Protokoll ausschließen."
+],
+"e": "„Euer Gnaden haben's also mir befohlen“, sagt Adam kurz darauf. Er nutzt eine ungenaue Formulierung des Vorgesetzten als Deckung.",
+"z": "Euer Gnaden haben's also mir befohlen.",
+"h": "Was sagt Adam, als Walter ihn für sein „gewaltsames Verfahren“ rügt?",
+"s": 0,
+"t": 0
+},
+{
+"typ": "multi",
+"f": "Welche Verstöße gegen ein faires Verfahren begeht Adam?",
+"r": [
+"Er spricht vor der Sitzung heimlich mit einer Beteiligten.",
+"Er führt ein Verfahren, in dem er selbst der gesuchte Täter ist.",
+"Er legt der Zeugin nahe, wen sie nennen darf."
+],
+"w": [
+"Er lässt den Beklagten überhaupt nicht zu Wort kommen.",
+"Er verhandelt ohne Protokoll."
+],
+"e": "Ruprecht darf durchaus reden, und Licht schreibt Protokoll. Das Verfahren sieht äußerlich also ordentlich aus. Genau das macht den Missbrauch schwer erkennbar.",
+"z": null,
+"h": "Zwei Angebote stimmen nicht: Licht führt ein Protokoll, und Ruprecht erzählt ausführlich.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Die „Carolina“ von 1532 war das Strafgesetz Kaiser Karls V. für das Heilige Römische Reich. Was regelte ihre „salvatorische Klausel“?",
+"r": [
+"Alte, rechtmäßige Bräuche der Territorien blieben neben ihr bestehen."
+],
+"w": [
+"Angeklagte ohne Vermögen erhielten vom Reich einen kostenlosen Verteidiger gestellt.",
+"Geistliche waren von jeder Strafe befreit.",
+"Das Gesetz galt nur bis zum Tod des Kaisers."
+],
+"e": "Selbst das Reichsgesetz räumte dem örtlichen Recht Platz ein. Rechtsvielfalt war also gewollt oder wenigstens geduldet.",
+"z": null,
+"h": "„Salvatorisch“ heißt „bewahrend“.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Kleist schreibt in einer Zeit der Rechtsreform. Welches Gesetzbuch trat 1794 in Preußen in Kraft?",
+"r": [
+"das Allgemeine Landrecht für die Preußischen Staaten"
+],
+"w": [
+"der Code civil",
+"das Bürgerliche Gesetzbuch für alle deutschen Staaten",
+"die Goldene Bulle"
+],
+"e": "Das Allgemeine Landrecht sollte Ordnung schaffen, galt aber zunächst nur ergänzend zu den Provinzialrechten. Der Code civil folgte 1804 in Frankreich, das BGB erst 1900. Kleists Holland ist auch ein Spiegel Preußens.",
+"z": null,
+"h": "Der Name enthält das Wort „Preußisch“.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Wozu ist Walter nach eigenen Worten unterwegs?",
+"r": [
+"Er soll die Rechtspflege auf dem Land prüfen, aber noch nicht strafen."
+],
+"w": [
+"Er soll Rekruten für Ostindien ausheben.",
+"Er soll Adam wegen der leeren Kassen verhaften und in Utrecht vor Gericht stellen.",
+"Er soll die Kirchengüter der Gemeinde einziehen."
+],
+"e": "Der Auftrag klingt milde: „sehn soll ich bloß, nicht strafen“. Er erklärt, warum Walter so lange zusieht, und wirft die Frage auf, ob er zu lange zusieht.",
+"z": "Ein strenges nicht, sehn soll ich bloß, nicht strafen,",
+"h": "„Sehn soll ich bloß …“",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Göttinger Juristinnen und Juristen sehen auch Walters Verhalten kritisch. Welcher Grundsatz ist aus heutiger Sicht berührt?",
+"r": [
+"die richterliche Unabhängigkeit, weil er in die Prozessführung eingreift"
+],
+"w": [
+"die Schweigepflicht, weil er vor den Parteien über Adams Kassen und Akten spricht",
+"das Rückwirkungsverbot, weil er altes Recht anwendet",
+"die Gewaltenteilung, weil er Gesetze erlässt"
+],
+"e": "Dienstaufsicht darf heute nicht in die Entscheidung eines Falls hineinregieren. Ein berühmtes Gegenbeispiel aus Preußen ist der Fall des Müllers Arnold (1779/80), in den Friedrich II. persönlich eingriff.",
+"z": null,
+"h": "Wer darf einem Richter in den laufenden Fall hineinreden?",
+"s": 1,
+"t": 0
+}
+]
+},
+{
+"n": 3,
+"titel": "Nichts seht ihr",
+"ort": "Vor dem Richtertisch",
+"auf": "6. und 7. Auftritt",
+"thema": "Der Krug als Bild, Ding und Symbol",
+"intro": "Marthe Rull klagt um einen Krug und erzählt dabei die Geschichte der Niederlande. Was sie zeigt, ist nicht mehr da. Setzen Sie die Bruchstücke zusammen.",
+"rollen": {
+"eve": "Du bietest deiner Mutter deine ganze Sparbüchse an. Sie will sie nicht.",
+"licht": "Du notierst: Krug, zerbrochen. Mehr verlangt die Form nicht.",
+"walter": "Du willst zur Sache kommen. Aber was ist hier die Sache?",
+"marthe": "Endlich hören alle zu. Du lässt keine Einzelheit aus.",
+"ruprecht": "Dir ist klar: Um den Krug allein geht es ihr nicht.",
+"brigitte": "Du bist noch nicht geladen. Aber du hast etwas gefunden."
+},
+"tasks": [
+{
+"typ": "reihe",
+"f": "Durch welche Hände ging der Krug? Bringen Sie die Besitzer in die richtige Reihenfolge.",
+"items": [
+"Childerich, der Kesselflicker",
+"Fürchtegott, der Totengräber",
+"Zachäus, Schneider in Tirlemont",
+"Marthes verstorbener Mann",
+"Marthe Rull"
+],
+"e": "Vom Freiheitskampf 1572 über Plünderung und Feuersbrunst bis in Eves Kammer: Der Krug hat Kriege überlebt und zerbricht im Frieden an einem Richter.",
+"h": "Den Anfang macht der Wassergeuse, der ihn einem Spanier abnimmt.",
+"s": 0
+},
+{
+"typ": "multi",
+"f": "Wer war auf dem Krug zu sehen?",
+"r": [
+"Kaiser Karl V.",
+"Philipp von Spanien",
+"der Erzbischof von Arras"
+],
+"w": [
+"Wilhelm von Oranien",
+"Martin Luther"
+],
+"e": "Dargestellt ist die Übergabe der Niederlande an Philipp in Brüssel (1555). Oranien kommt nur in der Besitzgeschichte vor: als Eroberer von Briel.",
+"z": null,
+"h": "Oranien gehört zur Geschichte des Krugs, nicht zum Bild.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "„Nichts seht ihr, mit Verlaub, die Scherben seht ihr“. Was ist das Besondere an Marthes Bildbeschreibung?",
+"r": [
+"Sie beschreibt ausführlich ein Bild, das zerstört ist und nur in der Sprache weiterlebt."
+],
+"w": [
+"Sie verwechselt den Krug mit einem Gemälde im Rathaus.",
+"Sie liest die Beschreibung aus einer Chronik vor.",
+"Sie beschreibt absichtlich ein anderes, kostbareres Stück, um einen höheren Ersatz zu bekommen."
+],
+"e": "Literaturwissenschaftlich ist das eine Ekphrasis, allerdings eines abwesenden Gegenstands. Komisch wird sie durch halbierte Kaiser und Könige, ernst durch den Verlust, den sie bezeugt.",
+"z": "Nichts seht ihr, mit Verlaub, die Scherben seht ihr;",
+"h": "Was genau sehen die Zuhörer, was nicht?",
+"s": 0,
+"t": 0
+},
+{
+"typ": "zu",
+"f": "Wofür steht der Krug in diesen Versen?",
+"kat": [
+"für einen Sachwert",
+"für Eves Ruf",
+"für Geschichte und Staat"
+],
+"items": [
+[
+"Dein guter Name lag in diesem Topfe,",
+1
+],
+[
+"Sind die gesamten niederländischen Provinzen / Dem span'schen Philipp übergeben worden.",
+2
+],
+[
+"Meint Er, daß die Justiz ein Töpfer ist?",
+0
+],
+[
+"Und diesen Krug hier wieder zu glasieren.",
+1
+]
+],
+"e": "Der Krug ist Ding, Ehre und Geschichtsbild zugleich. Gerade weil Marthe den Sachwert einklagt, kommt das eigentlich Verhandelte nur auf Umwegen zur Sprache.",
+"h": "„Glasieren“ steht in einem Satz mit „unsre Ehre“.",
+"s": 0
+},
+{
+"typ": "mc",
+"f": "Marthe fürchtet, Eve müsse „die Fiedel tragen“. Was ist gemeint?",
+"r": [
+"eine öffentliche Schandstrafe mit Buße vor der Gemeinde"
+],
+"w": [
+"ein Auftritt als Musikantin beim Hochzeitszug",
+"eine Geldstrafe für Musik und Tanz während der Sonntagspredigt",
+"das Amt der Küsterin als Sühne"
+],
+"e": "Die „Fiedel“ war ein Brett, in das Hals und Hände geschlossen wurden. Kirche und weltliches Gericht griffen bei der Bestrafung von „Unzucht“ ineinander.",
+"z": "Die Fiedel tragen, Evchen, in der Kirche",
+"h": "Es ist kein Musikinstrument.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Adam unterbricht: „Uns geht das Loch – nichts die Provinzen an“. Warum wirkt der Satz doppeldeutig?",
+"r": [
+"Er wehrt die Geschichte ab und spielt zugleich unfreiwillig auf den sexuellen Kern des Falls an."
+],
+"w": [
+"Er beleidigt Walter, der aus einer Provinz stammt.",
+"Er meint eigentlich das Loch in der Gerichtskasse und verrät damit vor allen seinen eigenen Betrug.",
+"Er zitiert ein Gesetz über Schadenersatz bei Geschirr."
+],
+"e": "Das Publikum lacht, und das Lachen bleibt im Hals stecken: Der Witz geht auf Eves Kosten. Hier lässt sich gut diskutieren, wem Komik nützt.",
+"z": "Uns geht das Loch – nichts die Provinzen an,",
+"h": "Achten Sie auf den Gedankenstrich.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Der Krug zeigt, wie Karl V. die Niederlande 1555 an Philipp übergibt. Später befreit sich das Land von Spanien. Welche Deutung liegt nahe?",
+"r": [
+"Mit dem Krug zerbricht das Bild einer Herrschaft, die sich über Übergabe und Tradition rechtfertigt."
+],
+"w": [
+"Mit dem Krug zerbricht das Bündnis zwischen Oranien und den Wassergeusen.",
+"Mit dem Krug endet Marthes Anspruch auf ihr Haus.",
+"Mit dem Krug wird der Friede zwischen Utrecht und Den Haag besiegelt."
+],
+"e": "Die Forschung liest den Krug oft politisch: Staat und Gesetz erscheinen als etwas Gemachtes, das zerbrechen kann. Der Gedanke passt in die Zeit nach 1789 und zum Ende des Alten Reichs 1806.",
+"z": null,
+"h": "Welches Herrschaftsmodell zeigt eine Abdankungsszene?",
+"s": 1,
+"t": 0
+}
+]
+},
+{
+"n": 4,
+"titel": "Sprich, Evchen, hörst du",
+"ort": "Verhör",
+"auf": "7. und 9. Auftritt",
+"thema": "Sprache als Machtmittel",
+"intro": "Adam redet, unterbricht, schmeichelt, droht. Erkennen Sie seine Taktik, bevor die Sanduhr abläuft. (Die Zeit lässt sich in den Einstellungen abschalten.)",
+"rollen": {
+"eve": "Er nennt dich „Herzchen“. Jedes Wort hat einen zweiten Boden, und nur du hörst ihn.",
+"licht": "Du legst ein eignes Blatt an, begierig, was darauf zu stehen kommt.",
+"walter": "Du rügst. Du rügst wieder. Aber du brichst nicht ab.",
+"marthe": "Du willst einen Namen hören. Den richtigen: Ruprecht.",
+"ruprecht": "Du hast gehört, gesehen, geschlossen. In dieser Reihenfolge?",
+"brigitte": "Du bist auf dem Weg, mit einem Fund in der Hand."
+},
+"tasks": [
+{
+"typ": "mc",
+"f": "Adam zu Eve, leise vor der Sitzung. Welche Taktik ist das?",
+"r": [
+"Drohung: Das Papier in seiner Tasche entscheidet über Ruprecht."
+],
+"w": [
+"Schmeichelei: Er lobt ihre Näharbeit.",
+"Belehrung: Er erklärt ihr das Gesetz.",
+"Entschuldigung: Er bereut die Nacht."
+],
+"e": "Das Attest ist Köder und Waffe zugleich. Die Drohung bleibt so formuliert, dass Walter sie nicht versteht.",
+"z": "Hörst du es knackern, Evchen?",
+"h": "Was knackert da?",
+"s": 0,
+"t": 30
+},
+{
+"typ": "mc",
+"f": "Welche Taktik?",
+"r": [
+"Er gibt der Zeugin die erlaubten Antworten vor."
+],
+"w": [
+"Er stellt eine offene, faire Frage.",
+"Er entlastet Lebrecht, indem er ihm ein Alibi verschafft.",
+"Er verlangt einen Eid auf die Bibel."
+],
+"e": "Zwei Namen sind „gut“, jeder dritte ist gefährlich. So sieht eine Suggestivfrage mit Drohkulisse aus.",
+"z": "Sagst du, daß es der Lebrecht war: nun gut; / Und sagst du, daß es Ruprecht war: auch gut!",
+"h": "Wie viele Namen darf Eve nennen?",
+"s": 0,
+"t": 30
+},
+{
+"typ": "mc",
+"f": "Welche Taktik?",
+"r": [
+"Er sagt ihr voraus, dass niemand ihr glauben wird."
+],
+"w": [
+"Er warnt sie fürsorglich vor dem Klatsch der Nachbarinnen.",
+"Er prüft, ob sie in Huisum gemeldet ist.",
+"Er bietet ihr an, nach Utrecht zu ziehen."
+],
+"e": "Der Zweifel an der Glaubwürdigkeit wird ihr schon vor der Aussage eingepflanzt. Dieses Muster beschreiben Betroffene von Machtmissbrauch bis heute.",
+"z": "In Huisum, hol's der Henker, glaubt dir's keiner, / Und keiner, Evchen, in den Niederlanden,",
+"h": "Was passiert, wenn sie doch redet?",
+"s": 0,
+"t": 30
+},
+{
+"typ": "mc",
+"f": "Welche Taktik?",
+"r": [
+"Er erinnert sie daran, dass es keine Zeugen gibt."
+],
+"w": [
+"Er lobt die Sauberkeit ihrer Kammer.",
+"Er verspricht, die Kammer renovieren zu lassen.",
+"Er zitiert ein Sprichwort über Ehrlichkeit."
+],
+"e": "Aussage gegen Aussage: Adam benennt offen den Vorteil, den Täter ohne Zeugen haben.",
+"z": "Du weißt, die weißen Wände zeugen nicht,",
+"h": "Wer war außer den beiden in der Kammer?",
+"s": 0,
+"t": 30
+},
+{
+"typ": "mc",
+"f": "Welche Taktik?",
+"r": [
+"Er pocht auf die dauerhafte Macht seines Amtes."
+],
+"w": [
+"Er erklärt seinen Rücktritt.",
+"Er bittet um Nachsicht mit einem alten Mann.",
+"Er beruft sich auf den Prediger."
+],
+"e": "Heute braucht ihn Marthe, morgen vielleicht Eve. Abhängigkeit wird als Selbstverständlichkeit formuliert.",
+"z": "Ein Richter immer, weißt du, ist ein Richter, / Und einer braucht ihn heut, und einer morgen.",
+"h": "Was bleibt immer gleich?",
+"s": 0,
+"t": 30
+},
+{
+"typ": "mc",
+"f": "Marthe beschuldigt Ruprecht. Was hat sie tatsächlich gesehen?",
+"r": [
+"die eingetretene Tür, die Scherben und Ruprecht im Zimmer"
+],
+"w": [
+"wie Ruprecht im Streit mit Eve den Krug vom Sims stieß und zertrat",
+"einen Mann, der aus dem Fenster sprang",
+"Adams Perücke im Spalier"
+],
+"e": "Marthe schließt von der Lage nach der Tat auf die Tat. Das ist ein Indiz, kein Augenzeugenbericht.",
+"z": "Den Krug find ich zerscherbt im Zimmer liegen,",
+"h": "Wann kommt sie ins Zimmer: vorher oder nachher?",
+"s": 0,
+"t": 0
+},
+{
+"typ": "zu",
+"f": "Ruprecht sagt aus. Was ist Wahrnehmung, was ist Schlussfolgerung?",
+"kat": [
+"Wahrnehmung",
+"Schlussfolgerung"
+],
+"items": [
+[
+"Hör ich die Gartentüre fernher knarren.",
+0
+],
+[
+"Wer? Der Lebrecht.",
+1
+],
+[
+"Ich seh die Schöße noch vom Rocke wehn.",
+0
+],
+[
+"Und der Flickschuster hat im Kopf ein Loch.",
+1
+]
+],
+"e": "Ruprecht füllt eine Lücke mit dem Rivalen, den er schon im Verdacht hat. Eifersucht wird zum Beweismittel.",
+"h": "Den Mann hat er im Dunkeln nicht erkannt.",
+"s": 0
+},
+{
+"typ": "mc",
+"f": "Eve wirft Ruprecht etwas vor. Was erwartet sie von ihm?",
+"r": [
+"Vertrauen auch ohne Beweis"
+],
+"w": [
+"ein Geständnis aus Reue",
+"die Rückzahlung des Kruggeldes",
+"eine Klage gegen Lebrecht"
+],
+"e": "Vertrauen ist ein Leitmotiv bei Kleist. Anne Fleig hat es an diesem Stück im Vergleich mit „Amphitryon“ und der „Familie Schroffenstein“ untersucht.",
+"z": "Pfui, Ruprecht, pfui, o schäme dich, daß du / Mir nicht in meiner Tat vertrauen kannst.",
+"h": "Das Verb steht im letzten Vers.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Walter unterscheidet: Eve „zeugt noch nicht, sie deklariert jetzt“. Was meint er?",
+"r": [
+"Sie gibt eine Erklärung ab; ob sie als Zeugin aussagt, wird erst danach geklärt."
+],
+"w": [
+"Sie darf nur schriftlich antworten.",
+"Sie wird jetzt als Mitbeklagte vernommen und muss deshalb zuerst einen Eid leisten.",
+"Sie soll den Wert des Krugs angeben."
+],
+"e": "Walter schafft Eve damit einen Schutzraum. Heute dürfte sie als Tochter der Klägerin und Verlobte des Beklagten das Zeugnis verweigern (§ 383 ZPO).",
+"z": "Die Jungfer zeugt noch nicht, sie deklariert jetzt;",
+"h": "Es geht um die Rolle vor Gericht.",
+"s": 1,
+"t": 0
+}
+]
+},
+{
+"n": 5,
+"titel": "Glock halb auf eilf",
+"ort": "Marthes Garten, Lindengang, Kammerfenster",
+"auf": "7., 9., 10. und 11. Auftritt",
+"thema": "Rekonstruktion und Indizien",
+"intro": "Aus Aussagen wird eine Nacht. Rekonstruieren Sie den Ablauf und prüfen Sie, wo die Zeugnisse nicht zueinander passen.",
+"rollen": {
+"eve": "Du könntest die ganze Reihenfolge in einem Satz sagen.",
+"licht": "Klinke oder Degen? Du stellst kleine Fragen mit großer Wirkung.",
+"walter": "Du schenkst Wein nach, und Adam redet.",
+"marthe": "Du kamst mit der Lampe. Zu spät.",
+"ruprecht": "Zweimal hast du zugeschlagen. Das behieltst du.",
+"brigitte": "Halb elf auf dem Hinweg, Mitternacht auf dem Rückweg: Du bist die Uhr dieses Falls."
+},
+"tasks": [
+{
+"typ": "reihe",
+"f": "Was geschah in der Nacht? Bringen Sie die Ereignisse in die richtige Reihenfolge.",
+"items": [
+"Brigitte hört Eve im Garten jemanden schelten.",
+"Eve und der Fremde verschwinden im Haus.",
+"Ruprecht tritt die verriegelte Kammertür ein.",
+"Ruprecht schlägt dem Mann im Spalier die Klinke über den Kopf.",
+"Ruprecht bekommt eine Handvoll Sand in die Augen.",
+"Marthe kommt mit der Lampe ins Zimmer.",
+"Brigitte begegnet einem Kahlköpfigen im Lindengang."
+],
+"e": "Genau genommen fällt der Krug in dem Augenblick, in dem die Tür aufspringt und der Mann aus dem Fenster setzt. Ruprecht hat ihn also nicht zerschlagen, wohl aber die Flucht ausgelöst.",
+"h": "Brigitte liefert den Anfang (halb elf) und das Ende (Mitternacht).",
+"s": 0
+},
+{
+"typ": "mc",
+"f": "Walter bemerkt „zwo Wunden, vorne ein' und hinten“. Welche Aussage macht daraus ein Indiz?",
+"r": [
+"Ruprecht gibt an, dem Flüchtenden zweimal auf den Kopf geschlagen zu haben."
+],
+"w": [
+"Marthe hat am frühen Morgen Blutspuren vom Spalier bis vor ihre Haustür verfolgt.",
+"Licht hat den Sturz am Ofen beobachtet.",
+"Veit hat den Dorfrichter nachts verbunden."
+],
+"e": "Adam muss für zwei Wunden einen Sturz mit zwei Aufprallen erfinden: „Erst so, dann so.“ Je genauer Walter fragt, desto akrobatischer wird die Lüge.",
+"z": "Zweimal, ihr Herrn.",
+"h": "Es geht um eine Zahl.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Adam fragt mitten in Ruprechts Aussage: „War's eine Klinke?“ Warum verrät ihn das?",
+"r": [
+"Nur der Getroffene interessiert sich so auffällig für die Art der Waffe."
+],
+"w": [
+"Er kennt die Klinke, weil er Marthes Haus verkauft hat.",
+"Er hat Ruprecht die Klinke selbst geliehen.",
+"Er will die Klinke als wichtigstes Beweisstück an sich nehmen und verschwinden lassen."
+],
+"e": "Licht erkennt den Ausrutscher sofort und bohrt mit dem „Degen“ nach. Adams Körper und Sprache arbeiten gegen seinen Plan.",
+"z": "War's eine Klinke?",
+"h": "Wen kümmert es, womit geschlagen wurde?",
+"s": 0,
+"t": 0
+},
+{
+"typ": "zu",
+"f": "Welches Indiz soll Adams Ausrede erklären?",
+"kat": [
+"zwei Kopfwunden",
+"die Spur im Schnee",
+"das heimliche Gespräch mit Eve"
+],
+"items": [
+[
+"Erst auf die Ofenkante, / Die vorn die Stirn mir einstieß,",
+0
+],
+[
+"Verkappt des Teufels Art –?",
+1
+],
+[
+"Es hat ein Perlhuhn mir,",
+2
+]
+],
+"e": "Jede Ausrede nimmt ein Indiz ernst und biegt es um. Darin zeigt Adam eine Art Dichtertalent. Er ist Lügner und Komödiant zugleich.",
+"h": "Das Huhn hat etwas mit einem Ratschlag zu tun.",
+"s": 0
+},
+{
+"typ": "mc",
+"f": "Beim Wein fragt Walter scheinbar beiläufig nach Fenstern, Weinstock und Besuchen. Welche Rolle spielt die Szene?",
+"r": [
+"Sie ist ein verdecktes Verhör des Richters."
+],
+"w": [
+"Sie ist eine komische Pause ohne Bedeutung für den Fall.",
+"Sie zeigt, dass Walter bestechlich ist.",
+"Sie bereitet Walters Verlobung mit Eve vor."
+],
+"e": "Adam schenkt eifrig nach und trinkt kräftig mit. Walter ermittelt derweil Höhe, Hindernis und Gelegenheit.",
+"z": "Wie hoch ist Euer Fenster – dort! Frau Marthe.",
+"h": "Wer fragt, wer trinkt?",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Warum ist Walter nach Marthes Antworten verwirrt?",
+"r": [
+"Sie bestätigt, dass Eve wirklich ein krankes Perlhuhn von Adam pflegt."
+],
+"w": [
+"Sie gesteht, dass sie Adam heiraten will.",
+"Sie widerruft ihre Klage gegen Ruprecht.",
+"Sie behauptet, der Krug sei gar nicht zerbrochen."
+],
+"e": "Die beste Lüge ist halb wahr. Kleist schickt nicht nur Walter, sondern auch das Publikum kurz auf eine falsche Fährte.",
+"z": "Vorgestern schickt' er ihr ein krankes Perlhuhn / Ins Haus,",
+"h": "Ein Tier entlastet Adam vorübergehend.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Die Magd sagt, Adam sei „Glock eilf“ ohne Perücke heimgekommen. Brigitte sah den Kahlkopf „Zur Zeit der Mitternacht etwa“. Was folgt daraus für die Interpretation?",
+"r": [
+"Die Zeitangaben decken sich nicht; das Stück lässt an der Zuverlässigkeit von Zeugnissen zweifeln."
+],
+"w": [
+"Der Kahlköpfige kann nicht Adam gewesen sein; der wirkliche Täter bleibt am Ende des Stücks unbekannt.",
+"Die Magd lügt im Auftrag von Walter.",
+"Brigitte war in der Nacht gar nicht unterwegs."
+],
+"e": "Auch Ruprecht setzt den Einbruch bei elf Uhr an. Ob Kleist hier nachlässig war oder Unschärfe wollte, ist offen. Für die Deutung zählt: Selbst wahre Aussagen ergeben keine lückenlose Wahrheit.",
+"z": "Zur Zeit der Mitternacht etwa, und just,",
+"h": "Kein Beweis ist hier vollkommen. Was heißt das für „Wahrheit“ im Stück?",
+"s": 1,
+"t": 0
+}
+]
+},
+{
+"n": 6,
+"titel": "Pferdefuß und Synode",
+"ort": "Vom Spalier über den Gottesacker zum Richterhaus",
+"auf": "11. Auftritt und religiöse Bezüge im ganzen Stück",
+"thema": "Religion in Alltag, Recht und Sprache",
+"intro": "Frau Brigitte hat eine Spur gefunden: rechts ein Mensch, links ein Pferdefuß. War es der Teufel? In Huisum ist die Frage weniger absurd, als sie klingt. Glaube ordnet den Tag, die Ehre und das Recht.",
+"rollen": {
+"eve": "Du hast „auf heiligem Altar“ schwören wollen. Das wiegt hier schwerer als jedes Protokoll.",
+"licht": "Du weißt längst, wem der Fuß gehört. Du lässt den Teufel ausreden.",
+"walter": "Teufelsglaube vor Gericht! Aber die Spur ist echt.",
+"marthe": "Buße vor der Gemeinde, das wäre das Ende eures Namens.",
+"ruprecht": "Du würdest „das Abendmahl darauf nicht nehmen“, dass du ihn erkannt hast.",
+"brigitte": "Du weißt, was du gesehen und gerochen hast."
+},
+"tasks": [
+{
+"typ": "zu",
+"f": "Frau Brigitte berichtet. Trennen Sie Wahrnehmung und Deutung.",
+"kat": [
+"Wahrnehmung",
+"Deutung"
+],
+"items": [
+[
+"Huscht euch ein Kerl bei mir vorbei, kahlköpfig,",
+0
+],
+[
+"Der sitzt nicht schlechter euch, als in der Hölle:",
+1
+],
+[
+"Rechts fein und scharf und nett gekantet immer, / Ein ordentlicher Menschenfuß,",
+0
+],
+[
+"Wohin der Teufel wohl entwischt mag sein.",
+1
+]
+],
+"e": "Brigitte beobachtet genau und deutet falsch. Ihre Beobachtung überführt Adam, ihre Deutung will ihn retten.",
+"h": "Was könnte auch eine Kamera aufzeichnen?",
+"s": 0
+},
+{
+"typ": "zu",
+"f": "Adam und die anderen reden in biblischen Bildern. Woher stammen sie?",
+"kat": [
+"Sündenfall (1. Mose 3)",
+"Turmbau zu Babel (1. Mose 11)",
+"Sodom und Gomorra (1. Mose 19)",
+"Gebet in Gethsemane (Matthäus 26)"
+],
+"items": [
+[
+"Ihr stammt von einem lockern Ältervater,",
+0
+],
+[
+"Die liegen wie der Turm zu Babylon.",
+1
+],
+[
+"Brennt sie wie Sodom und Gomorrha schon.",
+2
+],
+[
+"Heut laßt Ihr noch den Kelch vorübergehn.",
+3
+]
+],
+"e": "Die Bibel ist die gemeinsame Sprache des Dorfes, auch für Lügen. Ausgerechnet Sodom, das Bild für bestrafte Lasterhaftigkeit, muss für Adams Perücke herhalten.",
+"h": "Aktenstöße, Perücke, Karrierewunsch, Stammbaum.",
+"s": 0
+},
+{
+"typ": "mc",
+"f": "Adam will „Im Haag bei der Synode anzufragen“, ob der Teufel den Krug zerbrochen haben könne. Was bezweckt er?",
+"r": [
+"Er will den Fall einer anderen Instanz zuschieben und sich Zeit verschaffen."
+],
+"w": [
+"Er möchte Frau Brigitte wegen Gotteslästerung und Aberglaubens bestrafen lassen.",
+"Er sucht aus Reue geistlichen Beistand.",
+"Er will sich um ein Kirchenamt bewerben."
+],
+"e": "Der Trick funktioniert nur in einer Welt, in der kirchliche und weltliche Zuständigkeit ineinandergreifen. Religion wird hier als Verfahrensmittel missbraucht.",
+"z": "Ob das Gericht befugt sei, anzunehmen, / Daß Beelzebub den Krug zerbrochen hat.",
+"h": "Wer müsste dann entscheiden und wie lange würde das dauern?",
+"s": 0,
+"t": 0
+},
+{
+"typ": "multi",
+"f": "Wo prägt Religion im Stück den Alltag von Huisum?",
+"r": [
+"Der Küster braucht seine Perücke für die Morgenpredigt.",
+"Adam hat an der Abschaffung einer kirchlichen Abgabe mitgewirkt und sich damit den Prediger verärgert.",
+"Eve bietet einen Eid „Auf heiligem Altar“ an."
+],
+"w": [
+"Brigitte wird wegen Hexerei angeklagt.",
+"Walter muss vor Beginn der Sitzung beichten."
+],
+"e": "Predigt, Abgabe, Eid, Friedhof, Schandstrafe: Religion ist hier keine Privatsache, sondern öffentliche Ordnung. Eine Hexenanklage oder Beichte kommt nicht vor.",
+"z": null,
+"h": "„Seit der Sackzehnde abgeschafft“ steht im 5. Auftritt.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Welche Aufgabe hatte die Kirchenzucht in reformierten Gemeinden der Frühen Neuzeit?",
+"r": [
+"Älteste und Pfarrer überwachten den Lebenswandel und konnten vom Abendmahl ausschließen."
+],
+"w": [
+"Sie trieb die staatlichen Steuern ein.",
+"Sie ersetzte in den Dörfern die weltlichen Gerichte vollständig und verhängte auch Todesstrafen.",
+"Sie bildete ausschließlich Pfarrer aus."
+],
+"e": "Der Ausschluss vom Abendmahl war eine soziale Strafe mit großer Wirkung. Damit wird verständlich, was für Eve auf dem Spiel steht: nicht nur eine Beziehung, sondern ihre Zugehörigkeit.",
+"z": null,
+"h": "Es geht um Kontrolle des Verhaltens innerhalb der Gemeinde.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Walter nennt Brigittes Bericht „Geschwätz, wahnsinniges“. Welche Haltung verkörpert er?",
+"r": [
+"die des aufgeklärten Beamten, der Teufelsglauben vor Gericht nicht gelten lässt"
+],
+"w": [
+"die des strengen Theologen, der den Teufel ernst nimmt, aber anders deutet als Brigitte",
+"die des Komplizen, der die Spur nicht sehen will",
+"die des Spötters, der jede Obrigkeit ablehnt"
+],
+"e": "Walter hat recht und irrt zugleich: Den Teufel gab es nicht, die Spur schon. Lichts kühle Formel „praeter propter wie ein Pferdehuf“ übersetzt den Aberglauben in ein Indiz.",
+"z": "Frau, ob's der Teufel war, will ich nicht untersuchen,",
+"h": "Welche Epoche prägt sein Denken?",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Wie verändert Kleist die Geschichte vom Sündenfall?",
+"r": [
+"Hier verführt nicht Eva den Adam, sondern Adam will Eve gefügig machen."
+],
+"w": [
+"Hier essen beide freiwillig vom Baum und fliehen gemeinsam.",
+"Hier wird Eve vertrieben, und Adam bleibt im Garten.",
+"Hier ersetzt ein Engel die Schlange und verrät das Paar."
+],
+"e": "Die lange Tradition, Eva die Schuld zu geben, wird umgekehrt. Trotzdem reagiert das Dorf wie die Tradition: Es verdächtigt zuerst die junge Frau.",
+"z": null,
+"h": "Wer versucht hier wen?",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Marthe zählt „nach dem vierten / Gebot“, dass man Vater und Mutter ehren soll. Was fällt daran auf?",
+"r": [
+"Nach reformierter Zählung wäre es das fünfte Gebot; Kleists Holland denkt hier lutherisch oder katholisch."
+],
+"w": [
+"Das Gebot steht nur im Neuen Testament.",
+"Das Gebot wurde nach der Reformation in den Niederlanden abgeschafft; Marthe beruft sich auf veraltetes Recht.",
+"Marthe verwechselt es mit einem Gesetz Karls V."
+],
+"e": "Auch der Schwur bei „Joseph und Maria“ passt schlecht in ein calvinistisches Dorf. Kleist malt kein historisches Holland, sondern eine Kunstwelt, in der Konfessionen und Zeiten ineinanderfließen.",
+"z": "nach dem vierten / Gebot",
+"h": "Die Konfessionen zählen die Zehn Gebote verschieden.",
+"s": 1,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Der Theologe Gunther Wenz deutet „Die Sünde Adams“ vor dem Hintergrund einer Lehre. Welcher?",
+"r": [
+"der lutherischen Erbsündenlehre"
+],
+"w": [
+"der katholischen Lehre vom Fegefeuer",
+"der Lehre von den zwei Reichen bei Augustinus",
+"der pietistischen Lehre von der Wiedergeburt"
+],
+"e": "Demnach liegt Adams Fall vor dem Beginn des Stücks. Er trägt den Stein des Anstoßes „in sich selbst“, wie er gleich zu Anfang sagt.",
+"z": "Den leid'gen Stein zum Anstoß in sich selbst.",
+"h": "Der Name Adam führt auf die Spur.",
+"s": 1,
+"t": 0
+}
+]
+},
+{
+"n": 7,
+"titel": "Eves Schweigen",
+"ort": "Eves Kammer und der Zeugenstand",
+"auf": "9., 11. und 12. Auftritt, „Variant“",
+"thema": "Machtmissbrauch damals und heute",
+"intro": "Dieses Kapitel handelt von sexueller Nötigung. Sie können Aufgaben überspringen oder eine Pause machen. Wer selbst betroffen ist oder sich um jemanden sorgt, erreicht das Hilfetelefon rund um die Uhr unter 116 016.",
+"warn": 1,
+"rollen": {
+"eve": "Jetzt sprichst du.",
+"licht": "Du hast es geahnt und hast gewartet. Warum eigentlich?",
+"walter": "Du hattest den Verdacht. Und hast ihn laut geschützt: „die Ehre des Gerichts“.",
+"marthe": "Du hast deine Tochter eine „liederliche Dirne“ genannt.",
+"ruprecht": "Du hast ihr nicht geglaubt.",
+"brigitte": "Du hast ihre Stimme im Garten gehört und bist weitergegangen."
+},
+"tasks": [
+{
+"typ": "szene",
+"f": "Vor Gericht, der Täter sitzt auf dem Richterstuhl. Entscheiden Sie an Eves Stelle. Es gibt keine richtige Antwort, nur Folgen.",
+"s": 0,
+"knoten": [
+{
+"t": "Die Mutter fragt: „Wer war's?“ Adam sieht dich an. In seiner Tasche knistert ein Papier mit Ruprechts Namen.",
+"o": [
+[
+"Ich sage: Der Richter war es.",
+"Du glaubst zu wissen, dass Ruprecht dann nach Ostindien muss, wo nach Adams Worten nur einer von drei überlebt. Du hast keinen Zeugen. Wer in diesem Raum würde dir jetzt glauben?"
+],
+[
+"Ich sage: Ruprecht war es.",
+"Deine Mutter ist zufrieden. Ruprecht verliert den Prozess und das Vertrauen in dich. Du beschuldigst einen Unschuldigen."
+],
+[
+"Ich schweige.",
+"Alle halten dich für schuldig an irgendetwas. Aber Ruprecht bleibt am Leben. So glaubst du es."
+]
+]
+},
+{
+"t": "Walter wird freundlich: „Sei dreist, mein Kind“. Er scheint ein guter Mann zu sein. Er ist aber auch Adams Vorgesetzter.",
+"o": [
+[
+"Ich bitte ihn um ein Gespräch ohne Adam.",
+"Das Stück kennt diese Möglichkeit nicht. Niemand bietet sie dir an. Heute gehört eine geschützte Befragung zu den wichtigsten Forderungen von Opferschutz."
+],
+[
+"Ich deute an, dass ich nicht alles sagen kann.",
+"So macht es Kleists Eve: „Geheimnisse, die nicht mein Eigentum“. Walter hört den Satz und fragt nicht nach dem Warum."
+],
+[
+"Ich gehe aus dem Saal.",
+"Die Tür ist offen, das Dorf steht davor. Deine Mutter hat dir schon gesagt, was dich dann erwartet."
+]
+]
+},
+{
+"t": "Adam verurteilt Ruprecht: „Den Hals erkenn ich / Ins Eisen ihm“. Walter lässt das Urteil erst einmal stehen.",
+"o": [
+[
+"Jetzt rede ich.",
+"Auch Kleists Eve spricht in diesem Moment. Nicht, weil man sie schützt, sondern weil das Schweigen seinen Zweck verloren hat."
+],
+[
+"Ich vertraue auf die Berufung in Utrecht.",
+"Walter verspricht, dass Ruprecht kein Haar gekrümmt wird. Aber er sagt dir nicht, dass er die Wahrheit längst ahnt."
+],
+[
+"Ich warte, dass Licht spricht.",
+"Licht hat seine Beweise. Er wird sie so einsetzen, dass sie ihm nützen."
+]
+]
+}
+],
+"e": "Eves Schweigen ist kein Schuldeingeständnis und keine Schwäche. Es ist eine Entscheidung unter Zwang, getroffen auf Grund einer Lüge. Diskutieren Sie: Was hätte wer tun müssen, damit sie früher sprechen kann?"
+},
+{
+"typ": "mc",
+"f": "Womit erpresst Adam Eve?",
+"r": [
+"mit einem angeblichen Befehl, der Ruprecht als Soldaten nach Ostindien schickt"
+],
+"w": [
+"mit Schulden ihres verstorbenen Vaters bei der Gerichtskasse",
+"mit einer Anzeige beim Pfarrer, weil Eve und Ruprecht sich heimlich verlobt haben",
+"mit dem Verkauf des Hauses an einen Indienfahrer"
+],
+"e": "Gegen ein falsches Krankheitsattest fordert er, was Eve nur umschreiben kann; gemeint sind sexuelle Handlungen. „So Schändliches“, sagt sie, „Daß es kein Mädchenmund wagt auszusprechen“.",
+"z": "Kehrt von drei Männern einer nur zurück!",
+"h": "Bantam, Batavia, Ostindien …",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Was stellt sich im 12. Auftritt über den Brief heraus?",
+"r": [
+"Er ist von Adam gefälscht; die Truppen bleiben im Land."
+],
+"w": [
+"Er ist echt, aber Walter hebt ihn auf.",
+"Er stammt von Licht, der Adam damit aus dem Amt stürzen wollte.",
+"Er betrifft einen anderen Ruprecht aus Holla."
+],
+"e": "Im Spiel stellt sich alles glatt heraus. Im „Variant“ dagegen glaubt Eve auch Walter zunächst nicht und muss erst mühsam überzeugt werden: Das Vertrauen in die Obrigkeit ist beschädigt.",
+"z": "Der Brief ist falsch!",
+"h": "Zwei Wörter von Walter genügen.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "zu",
+"f": "Welches Muster wird in diesen Versen sichtbar?",
+"kat": [
+"Drohung, dass niemand glaubt",
+"Beschämung der Betroffenen",
+"Schutz der Institution",
+"Sprachlosigkeit nach der Tat"
+],
+"items": [
+[
+"In Huisum, hol's der Henker, glaubt dir's keiner,",
+0
+],
+[
+"Die lüderliche –! Ich mag nicht sagen, was.",
+1
+],
+[
+"Was Euch schützt, / Ist einzig nur die Ehre des Gerichts.",
+2
+],
+[
+"Daß es kein Mädchenmund wagt auszusprechen!",
+3
+]
+],
+"e": "Die Muster sind über zweihundert Jahre alt und klingen vertraut. Literatur beweist nichts über heute, aber sie schärft den Blick.",
+"h": "„Ehre des Gerichts“: Wer oder was wird da geschützt?",
+"s": 0
+},
+{
+"typ": "mc",
+"f": "Seit wann und durch wen gibt es „Me Too“ als Losung?",
+"r": [
+"seit 2006 durch die Aktivistin Tarana Burke, seit Oktober 2017 weltweit als Hashtag"
+],
+"w": [
+"seit Oktober 2017 durch die Schauspielerin Alyssa Milano, die den Ausdruck für einen Tweet erfand",
+"seit 1997 durch eine Kampagne des Bundestags",
+"seit 2011 durch eine Hamburger Theaterinszenierung"
+],
+"e": "Alyssa Milano machte den Hashtag 2017 nach den Berichten über Harvey Weinstein bekannt. Der Gedanke dahinter ist älter: Betroffene merken, dass sie nicht allein sind. Genau das fehlt Eve.",
+"z": null,
+"h": "Zwei Daten, zwei Frauen.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Worauf stellt § 177 StGB seit der Reform vom November 2016 ab?",
+"r": [
+"auf den erkennbaren entgegenstehenden Willen („Nein heißt Nein“)"
+],
+"w": [
+"auf die nachgewiesene körperliche Gegenwehr der betroffenen Person",
+"auf das Vorliegen von mindestens zwei Zeugen",
+"auf den guten Ruf der betroffenen Person"
+],
+"e": "Strafbar ist nach Absatz 2 auch, wer mit einem empfindlichen Übel droht. Adams Druckmittel, der Tod des Verlobten in Ostindien, wäre ein Lehrbuchfall. (Vereinfachte Darstellung, keine Rechtsberatung.)",
+"z": null,
+"h": "Das Schlagwort besteht aus drei Wörtern.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "multi",
+"f": "Wo hat der Vergleich zwischen Eve und #MeToo Grenzen?",
+"r": [
+"Eve ist eine literarische Figur, erfunden von einem Mann um 1800.",
+"Ihr Ruf hängt an einer Ehrordnung, die es so nicht mehr gibt.",
+"Reale Vorwürfe müssen im Einzelfall geprüft werden; es gilt die Unschuldsvermutung."
+],
+"w": [
+"Machtmissbrauch ist ein rein historisches Problem.",
+"Komödien dürfen ernste Themen nicht behandeln."
+],
+"e": "Gute Aktualisierung zeigt Gemeinsamkeiten und Unterschiede. Wer nur gleichsetzt, wird weder Eve noch heutigen Betroffenen gerecht.",
+"z": null,
+"h": "Zwei Aussagen sind schlicht falsch.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Im „Variant“ erzählt Eve, was in der Kammer geschah: Adam fasst ihre Hände und sieht sie „zwei abgemessene Minuten starr“ an. Wie wirkt dieses Detail?",
+"r": [
+"Es macht die Bedrohung durch scheinbar Harmloses erfahrbar und lässt offen, was es bedeutet."
+],
+"w": [
+"Es beweist, dass Adam nur freundschaftliche Absichten hatte.",
+"Es zeigt, dass Eve die Zeit nicht schätzen kann.",
+"Es kündigt an, dass Adam sein Attest bereut."
+],
+"e": "Der lange Schluss gibt Eve viel mehr Raum. Kleist strich ihn für die Druckfassung stark zusammen und druckte ihn im Anhang ab. Wer das Stück spielt, muss entscheiden, wie viel Eve sagen darf.",
+"z": null,
+"h": "Was bedeutet starres Anblicken in dieser Lage?",
+"s": 1,
+"t": 0
+}
+]
+},
+{
+"n": 8,
+"titel": "Appellation in Utrecht",
+"ort": "Am großen Markt",
+"auf": "11. Auftritt bis Schluss",
+"thema": "Urteil, Schluss und Wirkung",
+"intro": "Adam flieht über das Winterfeld, die Perücke peitscht ihm den Rücken. Ist nun alles gut? Marthe Rull glaubt das nicht. Ihr Krug hat sein Recht noch nicht bekommen.",
+"rollen": {
+"eve": "Du wirst gefragt, ob du vergibst. Niemand fragt, was du brauchst.",
+"licht": "Du bist jetzt Richter, bis auf Weiteres. Herzlichen Glückwunsch?",
+"walter": "Du lässt Adam zurückholen. Aus Milde? Aus Sorge um das Amt?",
+"marthe": "Dienstag und Freitag ist Session. Du gehst hin.",
+"ruprecht": "Pfingsten soll Hochzeit sein.",
+"brigitte": "Der Teufel war es nicht. Du hast es trotzdem gesehen."
+},
+"tasks": [
+{
+"typ": "mc",
+"f": "Welches Urteil fällt Adam über Ruprecht?",
+"r": [
+"Hals ins Eisen und Gefängnis, weil er den Richter beleidigt habe"
+],
+"w": [
+"Schadenersatz in dreifacher Höhe des Krugwerts, zahlbar durch Vater Veit",
+"Verbannung nach Batavia auf zehn Jahre",
+"Freispruch mangels Beweisen"
+],
+"e": "Über den eigentlichen Streitgegenstand entscheidet er nicht: „Den Krug meinthalb mag er ersetzen, oder nicht.“ Der Richter lässt den Prozessgegenstand fallen.",
+"z": "Den Hals erkenn ich / Ins Eisen ihm,",
+"h": "Mit dem Krug hat die Strafe wenig zu tun.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Walter hofft, dass die Kassen stimmen, und will Adam dann nicht zur Flucht zwingen. Was zeigt das?",
+"r": [
+"Er bewertet Unordnung in der Kasse strenger als die Nötigung einer jungen Frau."
+],
+"w": [
+"Er hält Adam für unschuldig.",
+"Er fürchtet Adams Rache an seiner Familie.",
+"Er hat von Anfang an mit Adam zusammengearbeitet und muss ihn nun aus dem Dorf schaffen."
+],
+"e": "Der Rechtsstaat, für den Walter steht, siegt nur halb. Hier setzen viele neuere Inszenierungen an.",
+"z": "Doch sind die Kassen richtig, wie ich hoffe, / Zur Desertion ihn zwingen will ich nicht.",
+"h": "Welche Bedingung nennt er, und welche nicht?",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Womit endet das Stück?",
+"r": [
+"Marthe kündigt an, in Utrecht das Recht des Krugs einzuklagen."
+],
+"w": [
+"Eve und Ruprecht werden noch im Gerichtssaal vom Prediger getraut.",
+"Adam kehrt zurück und gesteht.",
+"Licht verliest das vollständige Protokoll."
+],
+"e": "Kein Fest, sondern eine neue Klage: Die Komödie schließt mit einer offenen Rechnung.",
+"z": "Soll hier dem Kruge nicht sein Recht geschehn?",
+"h": "Wer hat das letzte Wort im Stück?",
+"s": 0,
+"t": 0
+},
+{
+"typ": "zu",
+"f": "Wer will was? Ordnen Sie die Interessen zu.",
+"kat": [
+"Walter",
+"Licht",
+"Marthe",
+"Ruprecht"
+],
+"items": [
+[
+"das Ansehen des Gerichts wahren",
+0
+],
+[
+"selbst Dorfrichter werden",
+1
+],
+[
+"den Ruf des Hauses wiederherstellen",
+2
+],
+[
+"beweisen, dass er betrogen wurde",
+3
+]
+],
+"e": "Alle reden von Wahrheit, alle verfolgen eigene Ziele. Nur Eve handelt für einen anderen, und ausgerechnet ihr misstraut man.",
+"h": "Die „Ehre des Gerichts“ ist Walters Formel.",
+"s": 0
+},
+{
+"typ": "mc",
+"f": "Wie verlief die Uraufführung am 2. März 1808 in Weimar?",
+"r": [
+"Sie fiel durch; Goethe hatte den Einakter in drei Akte zerlegt."
+],
+"w": [
+"Sie wurde ein Triumph und machte Kleist über Nacht im ganzen Land berühmt.",
+"Sie wurde von der Zensur abgebrochen.",
+"Sie fand ohne Publikum statt, weil Kleist verhaftet war."
+],
+"e": "Das zusammenhängende Verhör lebt vom Tempo. Mit Pausen verlor es seine Spannung. 1811 erschien das Stück als Buch; den Schluss hatte Kleist stark gekürzt.",
+"z": null,
+"h": "Das Stück ist ein einziges langes Verhör ohne Pause.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Welcher Impuls stand nach Kleists eigener Auskunft am Anfang des Stücks?",
+"r": [
+"ein Kupferstich, den er in der Schweiz gesehen hatte"
+],
+"w": [
+"ein Prozess, den er als junger Jurist in Königsberg selbst geführt hatte",
+"eine Anekdote aus den „Berliner Abendblättern“",
+"ein Traum im Fort de Joux"
+],
+"e": "Nach dem Bericht seines Freundes Zschokke entstand daraus ein Dichterwettstreit: Satire, Erzählung und Lustspiel zum selben Bild.",
+"z": null,
+"h": "„La cruche cassée“ hing an einer Wand.",
+"s": 0,
+"t": 0
+},
+{
+"typ": "mc",
+"f": "Der Film von 1937 mit Emil Jannings entstand im nationalsozialistischen Deutschland. Was gehört zu einer kritischen Analyse?",
+"r": [
+"die Produktionsbedingungen und die Frage, wie Adam sympathisch oder komisch entschärft wird"
+],
+"w": [
+"der Nachweis, dass der Film mit Kleists Text nichts gemein hat",
+"die Bewertung allein nach technischer Bildqualität",
+"die Annahme, jede Klassikerverfilmung sei unpolitisch"
+],
+"e": "Regie führte Gustav Ucicky, das Drehbuch schrieb Thea von Harbou, Jannings hatte die künstlerische Oberleitung. Vergleichen Sie, wem die Kamera Nähe gewährt.",
+"z": null,
+"h": "Es geht um Kontext und Blickführung.",
+"s": 1,
+"t": 0
+},
+{
+"typ": "text",
+"f": "Schreiben Sie das Urteil, das im Stück fehlt. Sie sitzen als Berufungsgericht in Utrecht. Wer ist wofür verantwortlich? Was steht Eve zu? Was dem Krug? (etwa 120 bis 200 Wörter)",
+"s": 0,
+"krit": [
+"Ich stütze mich auf mindestens zwei Textstellen.",
+"Ich trenne Tatsachen, Deutung und Wertung.",
+"Ich berücksichtige das Recht oder die Moral der Zeit.",
+"Ich lasse Eve als Person vorkommen, nicht nur als Zeugin.",
+"Ich benenne eine Frage, die offenbleibt."
+],
+"e": "Vergleichen Sie Ihr Urteil mit dem einer anderen Gruppe: Worin unterscheiden sich die Maßstäbe?"
+}
+]
+}
+],
+"karten": [
+{
+"id": "k01",
+"kat": "T",
+"st": 1,
+"f": "Wie heißt das Dorf, in dem das Stück spielt, und zu welcher Stadt gehört das vorgesetzte Gericht?",
+"a": "Huisum; das Obertribunal sitzt in Utrecht.",
+"m": "Huisum ist erfunden. Kleists Niederlande sind eine Kunstwelt mit echten Ortsnamen am Rand.",
+"l": "dta"
+},
+{
+"id": "k02",
+"kat": "T",
+"st": 1,
+"f": "Nennen Sie drei verschiedene Erklärungen Adams für die fehlende Perücke.",
+"a": "Katze hat darin gejungt; Kerze hat sie entzündet; Ruprecht sollte sie nach Utrecht bringen. (Auch richtig: versehentlich mit dem Hut abgenommen.)",
+"m": "Die Ausreden wechseln mit dem Publikum. Zusammen ergeben sie den Beweis.",
+"l": "dta"
+},
+{
+"id": "k03",
+"kat": "T",
+"st": 1,
+"f": "Wer sagt es? „Mir träumt', es hätt ein Kläger mich ergriffen“",
+"a": "Dorfrichter Adam, im 3. Auftritt zu Licht.",
+"m": "Der Traum nimmt vorweg, dass Adam über sich selbst Gericht hält.",
+"l": "dta"
+},
+{
+"id": "k04",
+"kat": "T",
+"st": 2,
+"f": "Wie nennt man ein Drama, dessen entscheidende Tat vor Beginn der Handlung liegt? Nennen Sie das antike Vorbild.",
+"a": "Analytisches Drama; Sophokles, „König Ödipus“.",
+"m": "Kleist selbst vergleicht in seiner Vorrede den Schreiber auf dem Kupferstich mit Kreon.",
+"l": "kraft"
+},
+{
+"id": "k05",
+"kat": "T",
+"st": 2,
+"f": "Pantomime: Stellen Sie den Weg des Krugs von Childerich bis Marthe ohne Worte dar. Die anderen raten mindestens drei Stationen.",
+"a": "Childerich (Kesselflicker, Wassergeuse), Fürchtegott (Totengräber), Zachäus (Schneider), Marthes Mann, Marthe.",
+"m": "Der Krug überlebt Krieg, Plünderung und Feuer.",
+"l": "dta"
+},
+{
+"id": "k06",
+"kat": "T",
+"st": 2,
+"f": "In welchem Versmaß ist das Stück geschrieben, und was bewirkt die Verteilung eines Verses auf mehrere Sprecher?",
+"a": "Blankvers (ungereimter fünfhebiger Jambus); die Antilabe erzeugt Tempo und Kreuzverhörston.",
+"m": "Lesen Sie den Anfang des 1. Auftritts zu zweit laut und halten Sie den Takt.",
+"l": "dta"
+},
+{
+"id": "k07",
+"kat": "T",
+"st": 2,
+"f": "Welche Rolle spielt Schreiber Licht? Begründen Sie in 30 Sekunden: Aufklärer oder Karrierist?",
+"a": "Beides ist vertretbar. Er bringt Beweise, wartet aber ab und wird am Ende Adams Nachfolger.",
+"m": "Der Name „Licht“ spielt auf Aufklärung an. Kleist macht daraus eine zweideutige Figur.",
+"l": "dta"
+},
+{
+"id": "k08",
+"kat": "T",
+"st": 3,
+"f": "Was unterscheidet den „Variant“ von der Druckfassung des Schlusses?",
+"a": "Eve erzählt dort ausführlich, was in ihrer Kammer geschah, und misstraut zunächst auch Walter; die Druckfassung kürzt stark.",
+"m": "Der „Variant“ steht im Erstdruck von 1811 als Anhang.",
+"l": "variant"
+},
+{
+"id": "k09",
+"kat": "T",
+"st": 3,
+"f": "Welche Figur weiß wann, dass Adam der Täter ist? Ordnen Sie Eve, Licht, Walter, Ruprecht.",
+"a": "Eve von Anfang an, Licht ahnt es früh, Walter spätestens beim Vorzeigen der Perücke, Ruprecht zuletzt.",
+"m": "Aus diesem Wissensgefälle entsteht dramatische Ironie: Das Publikum steht Licht am nächsten.",
+"l": "dta"
+},
+{
+"id": "k10",
+"kat": "T",
+"st": 3,
+"f": "Warum heißt das Stück „Lustspiel“, obwohl Eve genötigt wird? Finden Sie ein Argument dafür und eines dagegen.",
+"a": "Dafür: Entlarvung, Sprachwitz, versöhnlicher Schluss. Dagegen: Gewalt, beschädigtes Vertrauen, offener Rechtsstreit.",
+"m": "Für den Regisseur Michael Thalheimer (Hamburg 2017) ist das Stück laut Materialmappe kein Lustspiel, sondern eine Tragödie.",
+"l": "thalheimer"
+},
+{
+"id": "k11",
+"kat": "R",
+"st": 1,
+"f": "Worauf beruft sich Adam, wenn er vom Gesetz abweicht?",
+"a": "Auf ungeschriebene „Statuten, eigentümliche, in Huisum“.",
+"m": "Gewohnheitsrecht war in der Frühen Neuzeit weithin anerkannt. Adam missbraucht es.",
+"l": "weitin"
+},
+{
+"id": "k12",
+"kat": "R",
+"st": 1,
+"f": "Darf ein Richter heute über eine Tat urteilen, die er selbst begangen hat?",
+"a": "Nein. Er kann wegen Besorgnis der Befangenheit abgelehnt werden und muss solche Umstände selbst anzeigen (§§ 42, 48 ZPO).",
+"m": "Die Göttinger Betrachtung wendet diese Regeln auf Adam an.",
+"l": "jura"
+},
+{
+"id": "k13",
+"kat": "R",
+"st": 1,
+"f": "Welche Strafen erwähnt das Stück? Nennen Sie drei.",
+"a": "Zum Beispiel: Halseisen, Fiedel, Block, Peitschenhiebe, Scheiterhaufen, Rad, Gefängnis.",
+"m": "Viele davon sind Ehrenstrafen: Sie wirken durch öffentliche Beschämung.",
+"l": "carolina"
+},
+{
+"id": "k14",
+"kat": "R",
+"st": 2,
+"f": "Was bedeutet „Rechtspluralismus“? Nennen Sie zwei Rechtsquellen, die in Huisum zusammentreffen.",
+"a": "Mehrere Rechtsordnungen gelten nebeneinander: Ortsbrauch, staatliches Gesetz, Naturrecht, kirchliche Ordnung.",
+"m": "Heute kennen wir ein Nebeneinander von Landes-, Bundes- und Europarecht, aber mit klarer Rangfolge.",
+"l": "weitin"
+},
+{
+"id": "k15",
+"kat": "R",
+"st": 2,
+"f": "Wie heißt das Strafgesetz Karls V. von 1532?",
+"a": "Constitutio Criminalis Carolina, kurz „Carolina“ (Peinliche Gerichtsordnung).",
+"m": "Karl V. ist auch auf Marthes Krug zu sehen.",
+"l": "carolina"
+},
+{
+"id": "k16",
+"kat": "R",
+"st": 2,
+"f": "Ruprecht hat die Tür eingetreten, der Krug fiel beim Fluchtversuch. Wäre das Zerbrechen des Krugs heute eine Straftat Adams?",
+"a": "Ohne Vorsatz nein: Fahrlässige Sachbeschädigung ist nicht strafbar (§§ 15, 303 StGB). Schadenersatz müsste er trotzdem leisten (§ 823 BGB).",
+"m": "Strafbar wären ganz andere Taten: die Nötigung, die Fälschung und die Rechtsbeugung.",
+"l": "jura"
+},
+{
+"id": "k17",
+"kat": "R",
+"st": 2,
+"f": "Was ist Rechtsbeugung?",
+"a": "Ein Richter oder Amtsträger wendet bei der Entscheidung einer Rechtssache das Recht bewusst falsch an, zugunsten oder zum Nachteil einer Partei (§ 339 StGB).",
+"m": "Der Strafrahmen reicht von einem bis zu fünf Jahren.",
+"l": "s339"
+},
+{
+"id": "k18",
+"kat": "R",
+"st": 3,
+"f": "Greift Walter zu wenig oder zu viel ein? Nehmen Sie Stellung mit einer Textstelle.",
+"a": "Zu viel: Er lenkt das laufende Verfahren. Zu wenig: Er ahnt die Wahrheit und schützt zuerst „die Ehre des Gerichts“.",
+"m": "Unabhängigkeit und Aufsicht stehen in einem Spannungsverhältnis, damals wie heute.",
+"l": "jura"
+},
+{
+"id": "k19",
+"kat": "R",
+"st": 3,
+"f": "Welches Gesetzbuch versuchte 1794 in Preußen, die Rechtsvielfalt zu ordnen, und wo lag seine Grenze?",
+"a": "Das Allgemeine Landrecht; es galt neben den Provinzialrechten zunächst nur ergänzend.",
+"m": "Walters Satz „Es sind zu viel, man wird sie sichten müssen“ klingt wie ein Programm dazu.",
+"l": "weitin"
+},
+{
+"id": "k20",
+"kat": "R",
+"st": 3,
+"f": "Welche Zeugnisverweigerungsrechte hätte Eve heute im Zivilprozess?",
+"a": "Zwei: als Tochter der Klägerin und als Verlobte des Beklagten (§ 383 ZPO).",
+"m": "Walters Unterscheidung von „zeugen“ und „deklarieren“ geht in eine ähnliche Richtung.",
+"l": "jura"
+},
+{
+"id": "k21",
+"kat": "G",
+"st": 1,
+"f": "Welche biblische Geschichte steckt in den Namen Adam und Eve?",
+"a": "Der Sündenfall (1. Mose 3).",
+"m": "Kleist dreht die Rollen um: Hier ist Adam der Verführer.",
+"l": "wenz"
+},
+{
+"id": "k22",
+"kat": "G",
+"st": 1,
+"f": "Wen hält Frau Brigitte für den Krugzertrümmerer, und woran erkennt sie ihn?",
+"a": "Den Teufel: Pferdefuß, Glatze, Gestank von Pech und Schwefel.",
+"m": "Die Spur gehört zu Adams Klumpfuß.",
+"l": "dta"
+},
+{
+"id": "k23",
+"kat": "G",
+"st": 1,
+"f": "Was ist der „Gottesacker“, über den die Spur führt?",
+"a": "Der Friedhof.",
+"m": "Die Spur verläuft vom Lindengang über Schulzenfeld, Karpfenteich, Steg und Gottesacker bis zum Richterhaus.",
+"l": "dta"
+},
+{
+"id": "k24",
+"kat": "G",
+"st": 2,
+"f": "Was bedeutet es, „die Fiedel zu tragen“?",
+"a": "Eine Schandstrafe: Hals und Hände wurden in ein Holzbrett geschlossen, dazu kam öffentliche Buße in der Kirche.",
+"m": "Kirchliche Zucht und weltliche Strafe griffen ineinander.",
+"l": "kirche"
+},
+{
+"id": "k25",
+"kat": "G",
+"st": 2,
+"f": "Warum will Adam die Synode in Den Haag befragen?",
+"a": "Um Zeit zu gewinnen und die Zuständigkeit zu verschieben.",
+"m": "Er argumentiert, kein Atheist habe den Teufel je „bündig wegbewiesen“.",
+"l": "wenz"
+},
+{
+"id": "k26",
+"kat": "G",
+"st": 2,
+"f": "Erklären Sie: Warum hat Adam den Prediger gegen sich?",
+"a": "Er wirkte an der Abschaffung des „Sackzehnden“ mit, einer Abgabe an Kirche und Schule.",
+"m": "Religion war auch eine Wirtschaftsordnung.",
+"l": "dta"
+},
+{
+"id": "k27",
+"kat": "G",
+"st": 2,
+"f": "Malen Sie in 60 Sekunden Brigittes Spur im Schnee. Die anderen nennen dabei Fachbegriffe für Beobachtung und Deutung.",
+"a": "Rechts Menschenfuß, links Pferdefuß; Wahrnehmung oder Befund gegen Interpretation oder Schluss.",
+"m": "Gute Textanalyse trennt genauso: erst Befund, dann Deutung.",
+"l": "dta"
+},
+{
+"id": "k28",
+"kat": "G",
+"st": 3,
+"f": "Was konnte Kirchenzucht in reformierten Gemeinden bewirken?",
+"a": "Ermahnung, öffentliche Buße und Ausschluss vom Abendmahl, also auch soziale Ausgrenzung.",
+"m": "Der Band von Heinz Schilling versammelt Forschungen dazu, frei zugänglich.",
+"l": "kirche"
+},
+{
+"id": "k29",
+"kat": "G",
+"st": 3,
+"f": "„Den leid'gen Stein zum Anstoß in sich selbst“: Deuten Sie den Vers religiös.",
+"a": "Er lässt sich auf die Erbsünde beziehen: Der Mensch trägt den Grund seines Falls in sich.",
+"m": "Im Mund Adams ist der Satz zugleich eine Ausrede.",
+"l": "wenz"
+},
+{
+"id": "k30",
+"kat": "G",
+"st": 3,
+"f": "Woran merkt man, dass Kleists Holland konfessionell nicht stimmig ist?",
+"a": "Am Schwur bei „Joseph und Maria“, am „heiligen Altar“ und an der Zählung „viertes Gebot“; reformiert wäre es das fünfte.",
+"m": "Kleist kam aus dem protestantischen Preußen und mischte Zeiten und Konfessionen.",
+"l": "dta"
+},
+{
+"id": "k31",
+"kat": "H",
+"st": 1,
+"f": "Wofür steht #MeToo, und seit wann?",
+"a": "Tarana Burke prägte „Me Too“ 2006; seit Oktober 2017 ist der Hashtag weltweit bekannt.",
+"m": "Betroffene machen sichtbar, dass sie nicht allein sind.",
+"l": "metoo"
+},
+{
+"id": "k32",
+"kat": "H",
+"st": 1,
+"f": "Was bedeutet „Nein heißt Nein“ im deutschen Strafrecht?",
+"a": "Sexuelle Handlungen gegen den erkennbaren Willen sind strafbar, auch ohne Gewalt oder Gegenwehr (§ 177 StGB, Reform 2016).",
+"m": "Die Neuregelung trat am 10. November 2016 in Kraft.",
+"l": "rabe"
+},
+{
+"id": "k33",
+"kat": "H",
+"st": 1,
+"f": "Nennen Sie zwei Stellen, an denen Betroffene heute Hilfe finden.",
+"a": "Zum Beispiel: Hilfetelefon 116 016, Fachberatungsstellen, Polizei, Vertrauenslehrkräfte, Gleichstellungsbeauftragte.",
+"m": "Eve hatte keine einzige.",
+"l": "hilfe"
+},
+{
+"id": "k34",
+"kat": "H",
+"st": 2,
+"f": "Welche Gründe hat Eves Schweigen? Nennen Sie zwei.",
+"a": "Angst um Ruprechts Leben, Scham, drohender Ehrverlust, Zweifel, dass man ihr glaubt.",
+"m": "Der bpb-Beitrag nennt Scham, Angst vor dem Verfahren und Sorge um die Glaubwürdigkeit als Gründe für ausbleibende Anzeigen.",
+"l": "rabe"
+},
+{
+"id": "k35",
+"kat": "H",
+"st": 2,
+"f": "Standbild: Zeigen Sie das Machtgefälle zwischen Adam, Eve und Walter ohne Berührung. Die anderen beschreiben nur, was sie sehen.",
+"a": "Offene Aufgabe. Achten Sie auf Höhe, Blickrichtung und Abstand.",
+"m": "Danach erst deuten. Niemand muss mitspielen.",
+"l": "hagen"
+},
+{
+"id": "k36",
+"kat": "H",
+"st": 2,
+"f": "„Was Euch schützt, / Ist einzig nur die Ehre des Gerichts.“ Finden Sie eine heutige Situation, in der der Ruf einer Institution vor Aufklärung gestellt wird.",
+"a": "Offene Aufgabe. Allgemein bleiben, keine unbewiesenen Vorwürfe gegen Personen.",
+"m": "Mögliche Felder: Verein, Betrieb, Kirche, Kulturbetrieb, Schule.",
+"l": "metoo"
+},
+{
+"id": "k37",
+"kat": "H",
+"st": 2,
+"f": "Welche der Reaktionen auf Eve nennt man heute „victim blaming“?",
+"a": "Ruprecht und Marthe beschimpfen und verdächtigen sie, statt nach dem Täter zu fragen.",
+"m": "Deutsch: Opferbeschuldigung oder Täter-Opfer-Umkehr.",
+"l": "hagen"
+},
+{
+"id": "k38",
+"kat": "H",
+"st": 3,
+"f": "Nennen Sie eine Gemeinsamkeit und einen Unterschied zwischen Eves Lage und heutigen #MeToo-Fällen.",
+"a": "Gemeinsam: Machtgefälle, Zweifel an der Glaubwürdigkeit. Verschieden: Ehrordnung, Rechtslage, Öffentlichkeit; Eve ist fiktiv.",
+"m": "Aktualisieren heißt vergleichen, nicht gleichsetzen.",
+"l": "rabe"
+},
+{
+"id": "k39",
+"kat": "H",
+"st": 3,
+"f": "KI-Auftrag: Lassen Sie eine KI „Adams Verteidigungsrede“ schreiben. Finden Sie zwei Stellen, die dem Text widersprechen oder verharmlosen.",
+"a": "Offene Aufgabe. Typische Schwächen: erfundene Zitate, Verharmlosung der Nötigung, falsche Ortsangaben.",
+"m": "Prüfen Sie jedes Zitat am Erstdruck.",
+"l": "dta"
+},
+{
+"id": "k40",
+"kat": "H",
+"st": 3,
+"f": "Wie sollte ein Theater heute mit dem Lachen über Adam umgehen? Zwei Regieideen in einer Minute.",
+"a": "Offene Aufgabe. Zum Beispiel: Eve bleibt sichtbar, wenn gelacht wird; der „Variant“ wird gespielt.",
+"m": "Vergleichen Sie Materialmappen aktueller Inszenierungen.",
+"l": "hagen"
+}
+],
+"links": {
+"dta": [
+"Der zerbrochne Krug, Erstdruck Berlin 1811",
+"Volltext und Faksimile mit „Variant“, Deutsches Textarchiv (BBAW)",
+"https://www.deutschestextarchiv.de/kleist_krug_1811",
+"Text"
+],
+"variant": [
+"„Variant“ – der lange Schluss",
+"Eves ausführliche Erzählung im Faksimile, Deutsches Textarchiv",
+"https://www.deutschestextarchiv.de/book/view/kleist_krug_1811?p=151",
+"Text"
+],
+"phoebus": [
+"Variant, Handschrift und Phöbus-Fragmente",
+"Lesefassung nach der Berliner Ausgabe, bereitgestellt von Michael Mandelartz (Meiji-Universität)",
+"https://www.isc.meiji.ac.jp/~mmandel/recherche/pdf/kleist-krug-varianten.pdf",
+"Text"
+],
+"sommer": [
+"Der zerbrochne Krug & #MeinSenf (Kleist in 9 Minuten)",
+"Sommers Weltliteratur to go, Video, 12:57 Min.",
+"https://www.youtube.com/watch?v=66Ez129zIVQ",
+"Film"
+],
+"biovideo": [
+"Heinrich von Kleist to go",
+"Sommers Weltliteratur to go, Kurzbiografie, Video, 11:02 Min.",
+"https://www.youtube.com/watch?v=Lf275rabDyk",
+"Film"
+],
+"film37": [
+"Der zerbrochene Krug (D 1937)",
+"Filmportal: Credits und Materialien zum Film mit Emil Jannings; NS-Produktionskontext beachten",
+"https://www.filmportal.de/node/38821",
+"Film"
+],
+"stich": [
+"Le juge, ou la cruche cassée",
+"Kupferstich von Jean-Jacques Le Veau nach Philibert-Louis Debucourt – Kleists Bildanregung",
+"https://de.wikipedia.org/wiki/Datei:Le_juge_ou_la_cruche_cass%C3%A9e.jpg",
+"Bild"
+],
+"weitin": [
+"Thomas Weitin: Dichter und Richter",
+"Urteilen und Rechtsreform um 1800, Rechtsgeschichte 6 (2005), Open Access",
+"https://doi.org/10.12946/rg06/143-160",
+"Forschung"
+],
+"wenz": [
+"Gunther Wenz: Die Sünde Adams",
+"Theologische Deutung des Dorfrichters, Bayerische Akademie der Wissenschaften 2016, Open Access",
+"https://tll-open.badw.de/en/043875383/043875383.pdf",
+"Forschung"
+],
+"kraft": [
+"Stephan Kraft: Eine Revisionsverhandlung",
+"Der Krug und „König Ödipus“, Euphorion 104 (2010), Manuskriptfassung Open Access",
+"https://opus.bibliothek.uni-wuerzburg.de/files/32145/Kraft-Kleists_Zerbrochner_Krug_Manuskriptfassung.pdf",
+"Forschung"
+],
+"jura": [
+"Richter Adam und der zerbrochne Krug",
+"Eine juristische Betrachtung aus heutiger Sicht, Universität Göttingen",
+"https://uni-goettingen.de/de/gastbeitrag+f%c3%bcr+das+programmheft+des+deutschen+theaters+in+g%c3%b6ttingen/504182.html",
+"Recht"
+],
+"carolina": [
+"Peinliche Gerichtsordnung Kaiser Karls V.",
+"Digitalisat der „Carolina“, Universitäts- und Landesbibliothek Sachsen-Anhalt",
+"https://opendata.uni-halle.de/bitstream/1981185920/78450/629/251649067.pdf",
+"Recht"
+],
+"kirche": [
+"Heinz Schilling (Hg.): Kirchenzucht und Sozialdisziplinierung",
+"Sammelband, Berlin 1994, Open Access",
+"https://doi.org/10.3790/978-3-428-47981-8",
+"Religion"
+],
+"rabe": [
+"Heike Rabe: Sexualisierte Gewalt im reformierten Strafrecht",
+"Aus Politik und Zeitgeschichte, bpb",
+"https://www.bpb.de/shop/zeitschriften/apuz/240913/sexualisierte-gewalt-im-reformierten-strafrecht-ein-wertewandel-zumindest-im-gesetz/",
+"Gegenwart"
+],
+"metoo": [
+"Folgen der #MeToo-Bewegung",
+"Podiumsdiskussion der bpb, Video",
+"https://www.bpb.de/mediathek/video/287009/podiumsdiskussion-folgen-der-metoo-bewegung",
+"Film"
+],
+"s177": [
+"§ 177 StGB",
+"Gesetzestext, Bundesministerium der Justiz",
+"https://www.gesetze-im-internet.de/stgb/__177.html",
+"Recht"
+],
+"s339": [
+"§ 339 StGB (Rechtsbeugung)",
+"Gesetzestext, Bundesministerium der Justiz",
+"https://www.gesetze-im-internet.de/stgb/__339.html",
+"Recht"
+],
+"hilfe": [
+"Hilfetelefon „Gewalt gegen Frauen“",
+"Telefon 116 016, rund um die Uhr",
+"https://www.hilfetelefon.de/",
+"Hilfe"
+],
+"hagen": [
+"Materialmappe Theater Hagen 2025",
+"Krug für die Sekundarstufe II: Machtstrukturen und Machtmissbrauch",
+"https://www.theaterhagen.de/fileadmin/documents/downloads/Lutz-Mappen/Materialmappe_KRUG.pdf",
+"Bühne"
+],
+"thalheimer": [
+"Materialmappe Schauspielhaus Hamburg",
+"Inszenierung Michael Thalheimer: das Lustspiel als Tragödie gelesen",
+"https://schauspielhaus.de/sites/default/files/2025-01/Der%20zerbrochne%20Krug_Materialmappe.pdf",
+"Bühne"
+],
+"museum": [
+"Kleist-Museum Frankfurt (Oder)",
+"Ausstellungen, Sammlung, Vermittlung",
+"https://www.kleist-museum.de/",
+"Kleist"
+]
+},
+"bib": [
+[
+"Textausgaben",
+[
+[
+"Kleist, Heinrich von: Der zerbrochne Krug, ein Lustspiel. Berlin: Realschulbuchhandlung 1811. Digitalisat und Volltext: Deutsches Textarchiv, https://www.deutschestextarchiv.de/kleist_krug_1811 (Abruf 26.12.2026).",
+"ohne ISBN (Erstdruck)",
+"Erstdruck mit „Variant“. Zum Nachschlagen aller Zitate geeignet."
+],
+[
+"Kleist, Heinrich von: Der zerbrochne Krug. Textausgabe mit Kommentar und Materialien. Hrsg. von Mario Leis und Natali-Eirini Petala-Weber. Durchges. und erw. Ausg. Ditzingen: Reclam 2024 (Reclam XL. Text und Kontext).",
+"978-3-15-016166-1",
+"Schulausgabe mit Materialien, enthält den „Variant“. Empfehlung für die Kursstufe."
+],
+[
+"Kleist, Heinrich von: Der zerbrochne Krug. Studienausgabe. Hrsg. von Bernd Hamacher. Mit Nachwort und Anmerkungen von Alexander Košenina. Ditzingen: Reclam 2024.",
+"978-3-15-014417-6",
+"Studienausgabe für das Grundstudium."
+],
+[
+"Kleist, Heinrich von: Sämtliche Werke und Briefe. Bd. 1: Dramen 1802–1807. Unter Mitwirkung von Hans Rudolf Barth hrsg. von Ilse-Marie Barth und Hinrich C. Seeba. Frankfurt am Main: Deutscher Klassiker Verlag 1991 (Bibliothek deutscher Klassiker, 71).",
+"978-3-618-60960-5",
+"Kommentierte Ausgabe, in der Forschung viel zitiert."
+],
+[
+"Kleist, Heinrich von: Sämtliche Werke und Briefe. Münchner Ausgabe. Auf der Grundlage der Brandenburger Ausgabe hrsg. von Roland Reuß und Peter Staengle. 3 Bde. München: Hanser 2010.",
+"978-3-446-23600-4",
+"Leseausgabe auf historisch-kritischer Grundlage."
+]
+]
+],
+[
+"Erläuterungen und Unterricht",
+[
+[
+"Häckl, Barbara: Heinrich von Kleist, Der zerbrochne Krug. Ditzingen: Reclam 2022 (Reclam Literaturunterricht, 15818).",
+"978-3-15-015818-0",
+"Unterrichtsmodell mit Stundenverläufen und Klausurvorschlägen."
+],
+[
+"Hamacher, Bernd: Heinrich von Kleist, Der zerbrochne Krug. Erläuterungen und Dokumente. Stuttgart: Reclam 2010 (Reclams Universal-Bibliothek, 16068).",
+"978-3-15-016068-8",
+"Wort- und Sacherklärungen, Entstehung, Wirkung."
+],
+[
+"Jürgens, Dirk: Textanalyse und Interpretation zu Heinrich von Kleist, Der zerbrochne Krug. Hollfeld: Bange 2013 (Königs Erläuterungen, 30).",
+"978-3-8044-1997-1",
+"Lernhilfe mit Prüfungsaufgaben."
+],
+[
+"Pelster, Theodor: Heinrich von Kleist, Der zerbrochne Krug. Lektüreschlüssel XL für Schülerinnen und Schüler. Ditzingen: Reclam 2020 (Reclam Lektüreschlüssel XL, 15523).",
+"978-3-15-015523-3",
+"Knapper Einstieg mit Figurenanalyse."
+],
+[
+"Sembdner, Helmut (Hrsg.): Heinrich von Kleist, Der zerbrochne Krug. Erläuterungen und Dokumente. Stuttgart: Reclam 2005 (Reclams Universal-Bibliothek, 8123).",
+"3-15-008123-8",
+"Ältere, materialreiche Dokumentation."
+]
+]
+],
+[
+"Kleist: Leben, Werk, Handbücher",
+[
+[
+"Blamberger, Günter: Heinrich von Kleist. Biographie. Frankfurt am Main: S. Fischer 2011.",
+"978-3-10-007111-8",
+"Neuere Standardbiographie."
+],
+[
+"Breuer, Ingo (Hrsg.): Kleist-Handbuch. Leben – Werk – Wirkung. Sonderausgabe. Stuttgart: Metzler 2013.",
+"978-3-476-02527-2",
+"Erste Anlaufstelle für das Studium (Erstausgabe 2009: 978-3-476-02097-0)."
+],
+[
+"Schulz, Gerhard: Kleist. Eine Biographie. München: C. H. Beck 2007.",
+"978-3-406-56487-1",
+"Umfangreiche Lebensdarstellung."
+]
+]
+],
+[
+"Forschung zum „Zerbrochnen Krug“",
+[
+[
+"Fleig, Anne: Das Gefühl des Vertrauens in Kleists Dramen „Die Familie Schroffenstein“, „Der zerbrochne Krug“ und „Amphitryon“. In: Kleist-Jahrbuch 2008/09. Stuttgart: Metzler 2009, S. 138–150.",
+"978-3-476-02280-6",
+"Hilfreich zu Eves Appell an Ruprecht (Kapitel 4)."
+],
+[
+"Gutjahr, Ortrud (Hrsg.): Der zerbrochene Krug von Heinrich von Kleist. Balancen des Rechts in Bastian Krafts Inszenierung am Thalia Theater Hamburg. Würzburg: Königshausen & Neumann 2015 (Theater und Universität im Gespräch, 15).",
+"978-3-8260-5725-0",
+"Aufsätze zu Recht, Krug und Adams Fuß, dazu Gespräche mit dem Ensemble."
+],
+[
+"Hinderer, Walter (Hrsg.): Kleists Dramen. Interpretationen. Stuttgart: Reclam 1997 (Reclams Universal-Bibliothek, 17502).",
+"3-15-017502-X",
+"Darin: David E. Wellbery, „Der zerbrochne Krug“. Das Spiel der Geschlechterdifferenz, S. 11–32."
+],
+[
+"Kraft, Stephan: Eine Revisionsverhandlung. „Der zerbrochne Krug“ und „König Ödipus“. In: Euphorion 104 (2010), S. 175–198.",
+"Aufsatz, keine ISBN",
+"Manuskriptfassung frei zugänglich (QR im Archiv)."
+],
+[
+"Matala de Mazza, Ethel: Recht für bare Münze. Institution und Gesetzeskraft in Kleists „Zerbrochnem Krug“. In: Kleist-Jahrbuch 2001. Stuttgart: Metzler 2001, S. 160–177.",
+"3-476-01875-X",
+"Zu Recht, Geld und Glaubwürdigkeit."
+],
+[
+"Schadewaldt, Wolfgang: „Der zerbrochne Krug“ von Heinrich von Kleist und Sophokles' „König Ödipus“. In: Sophokles: König Ödipus. Übers. und hrsg. von Wolfgang Schadewaldt. 11. Aufl. Frankfurt am Main: Insel 1994 (insel taschenbuch, 15).",
+"3-458-31715-5",
+"Klassischer Vergleich mit dem antiken Vorbild."
+],
+[
+"Weitin, Thomas: Dichter und Richter. Probleme des Urteilens im 18. Jahrhundert. In: Rechtsgeschichte 6 (2005), S. 143–160. DOI: 10.12946/rg06/143-160.",
+"Aufsatz, keine ISBN",
+"Verbindet das Stück mit den Rechtsreformen der Zeit. Open Access."
+],
+[
+"Wenz, Gunther: Die Sünde Adams. Zum Fall des Dorfrichters in Heinrich von Kleists Lustspiel „Der zerbrochne Krug“. München: Verlag der Bayerischen Akademie der Wissenschaften 2016 (Sitzungsberichte 2016, Heft 3).",
+"978-3-7696-1673-6",
+"Theologische Lesart. Open Access."
+]
+]
+],
+[
+"Recht, Religion, Gegenwart",
+[
+[
+"Dankert, Benjamin; Güttler, Gesa; Knoche, Katharina; Schaper, Janina Marie: Richter Adam und der zerbrochne Krug. Eine juristische Betrachtung des Richters aus heutiger Sicht. Gastbeitrag für das Programmheft des Deutschen Theaters in Göttingen. Georg-August-Universität Göttingen.",
+"Online-Beitrag, keine ISBN",
+"Kurz und schülergerecht (QR im Archiv)."
+],
+[
+"Kantor, Jodi; Twohey, Megan: #Me Too. Von der ersten Enthüllung zur globalen Bewegung. Stuttgart: Tropen 2020.",
+"978-3-608-50471-2",
+"Zur Recherche im Fall Weinstein."
+],
+[
+"Rabe, Heike: Sexualisierte Gewalt im reformierten Strafrecht. Ein Wertewandel – zumindest im Gesetz. In: Aus Politik und Zeitgeschichte, Themenheft „Gewalt“. Bonn: Bundeszentrale für politische Bildung.",
+"Aufsatz, keine ISBN",
+"Verständlich zu § 177 StGB, frei zugänglich."
+],
+[
+"Schilling, Heinz (Hrsg.): Kirchenzucht und Sozialdisziplinierung im frühneuzeitlichen Europa. Berlin: Duncker & Humblot 1994 (Zeitschrift für historische Forschung, Beiheft 16).",
+"978-3-428-07981-0",
+"Zum Hintergrund der Schandstrafen. Open Access."
+],
+[
+"Schroeder, Friedrich-Christian (Hrsg.): Die Peinliche Gerichtsordnung Kaiser Karls V. und des Heiligen Römischen Reichs von 1532 (Carolina). Stuttgart: Reclam 2000 (Reclams Universal-Bibliothek, 18064).",
+"978-3-15-018064-8",
+"Quelle zur Rechtsgeschichte."
+]
+]
+],
+[
+"Film, Hörbuch, Unterhaltung",
+[
+[
+"Der zerbrochene Krug. Regie: Gustav Ucicky. Drehbuch: Thea von Harbou. Deutschland 1937, Tobis, ca. 85 Min.",
+"Film, keine ISBN",
+"Nur mit Einordnung in den NS-Produktionskontext zeigen."
+],
+[
+"Kleist, Heinrich von: Der zerbrochne Krug. Hörbuch. Basel: Christoph Merian Verlag 2011.",
+"978-3-85616-450-8",
+"Für das Hören der Verse."
+],
+[
+"Haenni, Stefan: Scherbenhaufen. Kriminalroman. Meßkirch: Gmeiner 2011.",
+"978-3-8392-1193-9",
+"Unterhaltungsroman, der in Thun auf Kleists Spuren spielt."
+]
+]
+]
+],
+"krug": [
+"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 500\"  role=\"img\" aria-label=\"Krug aus Scherben\"",
+"defs",
+"clipPath id=\"jk\"",
+"path d=\"M150 28 C185 40 225 40 262 28 L268 44 C262 70 258 92 268 118 C330 150 352 215 346 285 C340 360 305 415 278 440 L284 462 C230 476 180 476 126 462 L132 440 C105 415 70 360 64 285 C58 215 82 150 146 118 C156 92 152 70 144 44 Z\"/",
+"path d=\"M262 62 C330 40 408 92 402 178 C398 238 362 270 344 268 L345 240 C362 236 374 214 376 176 C378 110 322 74 264 92 Z\"/",
+"/clipPath",
+"clipPath id=\"js0\"",
+"polygon points=\"180.3,-10.0 119.2,-17.6 56.5,-19.2 -10.0,-10.0 -1.0,30.2 -20.4,68.2 -10.0,105.0 47.8,128.3 108.4,125.9 160.8,147.7 165.0,143.5 169.4,140.1 175.2,139.4 184.7,87.1 170.4,37.4\"/",
+"/clipPath",
+"clipPath id=\"js1\"",
+"polygon points=\"175.2,139.4 192.0,142.4 206.5,150.7 222.0,154.1 299.3,112.0 378.2,85.8 450.0,50.5 448.8,30.8 448.4,11.0 450.0,-10.0 363.6,-20.6 274.5,-11.1 180.3,-10.0 170.4,37.4 184.7,87.1\"/",
+"/clipPath",
+"clipPath id=\"js2\"",
+"polygon points=\"124.4,248.9 137.5,213.9 157.6,183.4 160.8,147.7 108.4,125.9 47.8,128.3 -10.0,105.0 -11.5,162.8 -8.7,217.2 -10.0,269.6 35.3,252.4 82.5,264.4\"/",
+"/clipPath",
+"clipPath id=\"js3\"",
+"polygon points=\"450.0,242.8 451.3,181.2 442.7,117.5 450.0,50.5 378.2,85.8 299.3,112.0 222.0,154.1 243.7,189.9 265.2,223.2 275.4,260.8 335.6,248.3 393.5,243.7\"/",
+"/clipPath",
+"clipPath id=\"js4\"",
+"polygon points=\"124.4,248.9 82.5,264.4 35.3,252.4 -10.0,269.6 -12.8,329.9 -21.0,386.3 -10.0,441.2 58.8,398.3 130.2,371.2 196.5,338.0 180.9,303.1 140.7,287.0\"/",
+"/clipPath",
+"clipPath id=\"js5\"",
+"polygon points=\"275.4,260.8 247.5,281.4 238.6,318.4 209.0,341.2 209.5,342.5 209.9,344.0 211.3,345.0 296.0,382.0 377.7,413.7 450.0,458.7 445.6,389.9 440.2,318.6 450.0,242.8 393.5,243.7 335.6,248.3\"/",
+"/clipPath",
+"clipPath id=\"js6\"",
+"polygon points=\"196.5,338.0 130.2,371.2 58.8,398.3 -10.0,441.2 -7.9,465.1 -13.3,487.9 -10.0,510.0 64.9,513.2 135.5,507.7 204.1,510.0 199.3,451.9 210.9,397.9 211.3,345.0 209.9,344.0 209.5,342.5 209.0,341.2 204.9,339.9 200.9,337.3\"/",
+"/clipPath",
+"clipPath id=\"js7\"",
+"polygon points=\"204.1,510.0 290.1,513.8 371.3,501.5 450.0,510.0 451.5,493.7 449.8,476.9 450.0,458.7 377.7,413.7 296.0,382.0 211.3,345.0 210.9,397.9 199.3,451.9\"/",
+"/clipPath",
+"clipPath id=\"js8\"",
+"polygon points=\"275.4,260.8 265.2,223.2 243.7,189.9 222.0,154.1 206.5,150.7 192.0,142.4 175.2,139.4 169.4,140.1 165.0,143.5 160.8,147.7 157.6,183.4 137.5,213.9 124.4,248.9 140.7,287.0 180.9,303.1 196.5,338.0 200.9,337.3 204.9,339.9 209.0,341.2 238.6,318.4 247.5,281.4\"/",
+"/clipPath",
+"g id=\"jd\"",
+"g",
+"rect x=\"-10\" y=\"-10\" width=\"460\" height=\"520\" fill=\"#f3f7fc\"/",
+"rect x=\"-10\" y=\"44\" width=\"460\" height=\"8\" fill=\"#24508f\"/",
+"rect x=\"-10\" y=\"104\" width=\"460\" height=\"7\" fill=\"#24508f\"/",
+"rect x=\"-10\" y=\"128\" width=\"460\" height=\"5\" fill=\"#24508f\"/",
+"rect x=\"-10\" y=\"368\" width=\"460\" height=\"5\" fill=\"#24508f\"/",
+"rect x=\"-10\" y=\"382\" width=\"460\" height=\"10\" fill=\"#24508f\"/",
+"rect x=\"-10\" y=\"438\" width=\"460\" height=\"8\" fill=\"#24508f\"/",
+"path d=\"M128 62 q7 16 0 32 q-7 -16 0 -32\" fill=\"#6f96cc\"/",
+"path d=\"M142 62 q7 16 0 32 q-7 -16 0 -32\" fill=\"#6f96cc\"/",
+"path d=\"M156 62 q7 16 0 32 q-7 -16 0 -32\" fill=\"#6f96cc\"/",
+"path d=\"M170 62 q7 16 0 32 q-7 -16 0 -32\" fill=\"#6f96cc\"/",
+"path d=\"M184 62 q7 16 0 32 q-7 -16 0 -32\" fill=\"#6f96cc\"/",
+"path d=\"M198 62 q7 16 0 32 q-7 -16 0 -32\" fill=\"#6f96cc\"/",
+"path d=\"M212 62 q7 16 0 32 q-7 -16 0 -32\" fill=\"#6f96cc\"/",
+"path d=\"M226 62 q7 16 0 32 q-7 -16 0 -32\" fill=\"#6f96cc\"/",
+"path d=\"M240 62 q7 16 0 32 q-7 -16 0 -32\" fill=\"#6f96cc\"/",
+"path d=\"M254 62 q7 16 0 32 q-7 -16 0 -32\" fill=\"#6f96cc\"/",
+"path d=\"M268 62 q7 16 0 32 q-7 -16 0 -32\" fill=\"#6f96cc\"/",
+"path d=\"M282 62 q7 16 0 32 q-7 -16 0 -32\" fill=\"#6f96cc\"/",
+"circle cx=\"66\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"80\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"94\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"108\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"122\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"136\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"150\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"164\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"178\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"192\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"206\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"220\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"234\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"248\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"262\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"276\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"290\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"304\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"318\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"332\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"346\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"circle cx=\"360\" cy=\"410\" r=\"4.5\" fill=\"none\" stroke=\"#24508f\" stroke-width=\"2.5\"/",
+"path d=\"M74 290 V212 h5 v-8 h5 v-8 h5 v-8 h4 v8 h5 v8 h5 v8 h5 V290 Z\" fill=\"#c9daf0\" stroke=\"#6f96cc\" stroke-width=\"1.6\"/",
+"rect x=\"83\" y=\"222\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"94\" y=\"222\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"83\" y=\"242\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"94\" y=\"242\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"path d=\"M104 290 V196 h5 v-8 h5 v-8 h5 v-8 h4 v8 h5 v8 h5 v8 h5 V290 Z\" fill=\"#c9daf0\" stroke=\"#6f96cc\" stroke-width=\"1.6\"/",
+"rect x=\"113\" y=\"206\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"124\" y=\"206\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"113\" y=\"226\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"124\" y=\"226\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"path d=\"M136 290 V220 h5 v-8 h5 v-8 h5 v-8 h4 v8 h5 v8 h5 v8 h5 V290 Z\" fill=\"#c9daf0\" stroke=\"#6f96cc\" stroke-width=\"1.6\"/",
+"rect x=\"145\" y=\"230\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"156\" y=\"230\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"145\" y=\"250\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"156\" y=\"250\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"path d=\"M168 290 V186 h5 v-8 h5 v-8 h5 v-8 h4 v8 h5 v8 h5 v8 h5 V290 Z\" fill=\"#c9daf0\" stroke=\"#6f96cc\" stroke-width=\"1.6\"/",
+"rect x=\"177\" y=\"196\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"188\" y=\"196\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"177\" y=\"216\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"188\" y=\"216\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"path d=\"M206 290 V206 h5 v-8 h5 v-8 h5 v-8 h4 v8 h5 v8 h5 v8 h5 V290 Z\" fill=\"#c9daf0\" stroke=\"#6f96cc\" stroke-width=\"1.6\"/",
+"rect x=\"215\" y=\"216\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"226\" y=\"216\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"215\" y=\"236\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"226\" y=\"236\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"path d=\"M240 290 V190 h5 v-8 h5 v-8 h5 v-8 h4 v8 h5 v8 h5 v8 h5 V290 Z\" fill=\"#c9daf0\" stroke=\"#6f96cc\" stroke-width=\"1.6\"/",
+"rect x=\"249\" y=\"200\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"260\" y=\"200\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"249\" y=\"220\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"260\" y=\"220\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"path d=\"M272 290 V216 h5 v-8 h5 v-8 h5 v-8 h4 v8 h5 v8 h5 v8 h5 V290 Z\" fill=\"#c9daf0\" stroke=\"#6f96cc\" stroke-width=\"1.6\"/",
+"rect x=\"281\" y=\"226\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"292\" y=\"226\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"281\" y=\"246\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"292\" y=\"246\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"path d=\"M304 290 V202 h5 v-8 h5 v-8 h5 v-8 h4 v8 h5 v8 h5 v8 h5 V290 Z\" fill=\"#c9daf0\" stroke=\"#6f96cc\" stroke-width=\"1.6\"/",
+"rect x=\"313\" y=\"212\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"324\" y=\"212\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"313\" y=\"232\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"rect x=\"324\" y=\"232\" width=\"5\" height=\"9\" fill=\"#24508f\"/",
+"path d=\"M50 356 H360\" stroke=\"#24508f\" stroke-width=\"3\"/",
+"path d=\"M84 356 V252 m-5 14 l5 -18 l5 18 z\" stroke=\"#17386b\" stroke-width=\"3\" fill=\"#17386b\"/",
+"path d=\"M100 356 V252 m-5 14 l5 -18 l5 18 z\" stroke=\"#17386b\" stroke-width=\"3\" fill=\"#17386b\"/",
+"path d=\"M316 356 V252 m-5 14 l5 -18 l5 18 z\" stroke=\"#17386b\" stroke-width=\"3\" fill=\"#17386b\"/",
+"path d=\"M332 356 V252 m-5 14 l5 -18 l5 18 z\" stroke=\"#17386b\" stroke-width=\"3\" fill=\"#17386b\"/",
+"g transform=\"translate(166 356) scale(1.0)\"",
+"path d=\"M-24 0 C-22 -42 -12 -62 0 -70 C12 -62 22 -42 24 0 Z\" fill=\"#24508f\"/",
+"circle cy=\"-80\" r=\"11\" fill=\"#6f96cc\"/",
+"path d=\"M-12 -89 L-14 -103 L-6 -96 L0 -106 L6 -96 L14 -103 L12 -89 Z\" fill=\"#e0a33a\"/",
+"path d=\"M-24 0 H24\" stroke=\"#17386b\" stroke-width=\"4\"/",
+"/g",
+"g transform=\"translate(232 356) scale(1.0)\"",
+"path d=\"M-24 0 C-22 -28 -12 -38 0 -46 C12 -38 22 -28 24 0 Z\" fill=\"#24508f\"/",
+"circle cy=\"-56\" r=\"11\" fill=\"#6f96cc\"/",
+"path d=\"M-12 -65 L-14 -79 L-6 -72 L0 -82 L6 -72 L14 -79 L12 -65 Z\" fill=\"#e0a33a\"/",
+"path d=\"M-24 0 H24\" stroke=\"#17386b\" stroke-width=\"4\"/",
+"/g",
+"g transform=\"translate(128 356) scale(0.72)\"",
+"path d=\"M-24 0 C-22 -42 -12 -62 0 -70 C12 -62 22 -42 24 0 Z\" fill=\"#24508f\"/",
+"circle cy=\"-80\" r=\"11\" fill=\"#6f96cc\"/",
+"path d=\"M-24 0 H24\" stroke=\"#17386b\" stroke-width=\"4\"/",
+"/g",
+"g transform=\"translate(278 356) scale(0.72)\"",
+"path d=\"M-24 0 C-22 -42 -12 -62 0 -70 C12 -62 22 -42 24 0 Z\" fill=\"#24508f\"/",
+"circle cy=\"-80\" r=\"11\" fill=\"#6f96cc\"/",
+"path d=\"M-24 0 H24\" stroke=\"#17386b\" stroke-width=\"4\"/",
+"/g",
+"path d=\"M186 304 Q206 292 222 306\" stroke=\"#17386b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/",
+"/g",
+"/g",
+"/defs",
+"g fill=\"#24508f\" fill-opacity=\".08\" stroke=\"#6f96cc\" stroke-width=\"2\" stroke-dasharray=\"5 6\"",
+"path d=\"M150 28 C185 40 225 40 262 28 L268 44 C262 70 258 92 268 118 C330 150 352 215 346 285 C340 360 305 415 278 440 L284 462 C230 476 180 476 126 462 L132 440 C105 415 70 360 64 285 C58 215 82 150 146 118 C156 92 152 70 144 44 Z\"/",
+"path d=\"M262 62 C330 40 408 92 402 178 C398 238 362 270 344 268 L345 240 C362 236 374 214 376 176 C378 110 322 74 264 92 Z\"/",
+"/g",
+"g clip-path=\"url(#jk)\"",
+"g class=\"scherbe\" data-s=\"0\"",
+"g clip-path=\"url(#js0)\"",
+"use href=\"#jd\"/",
+"/g",
+"polygon points=\"180.3,-10.0 119.2,-17.6 56.5,-19.2 -10.0,-10.0 -1.0,30.2 -20.4,68.2 -10.0,105.0 47.8,128.3 108.4,125.9 160.8,147.7 165.0,143.5 169.4,140.1 175.2,139.4 184.7,87.1 170.4,37.4\" fill=\"none\" stroke=\"#14213a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/",
+"/g",
+"g class=\"scherbe\" data-s=\"1\"",
+"g clip-path=\"url(#js1)\"",
+"use href=\"#jd\"/",
+"/g",
+"polygon points=\"175.2,139.4 192.0,142.4 206.5,150.7 222.0,154.1 299.3,112.0 378.2,85.8 450.0,50.5 448.8,30.8 448.4,11.0 450.0,-10.0 363.6,-20.6 274.5,-11.1 180.3,-10.0 170.4,37.4 184.7,87.1\" fill=\"none\" stroke=\"#14213a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/",
+"/g",
+"g class=\"scherbe\" data-s=\"2\"",
+"g clip-path=\"url(#js2)\"",
+"use href=\"#jd\"/",
+"/g",
+"polygon points=\"124.4,248.9 137.5,213.9 157.6,183.4 160.8,147.7 108.4,125.9 47.8,128.3 -10.0,105.0 -11.5,162.8 -8.7,217.2 -10.0,269.6 35.3,252.4 82.5,264.4\" fill=\"none\" stroke=\"#14213a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/",
+"/g",
+"g class=\"scherbe\" data-s=\"3\"",
+"g clip-path=\"url(#js3)\"",
+"use href=\"#jd\"/",
+"/g",
+"polygon points=\"450.0,242.8 451.3,181.2 442.7,117.5 450.0,50.5 378.2,85.8 299.3,112.0 222.0,154.1 243.7,189.9 265.2,223.2 275.4,260.8 335.6,248.3 393.5,243.7\" fill=\"none\" stroke=\"#14213a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/",
+"/g",
+"g class=\"scherbe\" data-s=\"4\"",
+"g clip-path=\"url(#js4)\"",
+"use href=\"#jd\"/",
+"/g",
+"polygon points=\"124.4,248.9 82.5,264.4 35.3,252.4 -10.0,269.6 -12.8,329.9 -21.0,386.3 -10.0,441.2 58.8,398.3 130.2,371.2 196.5,338.0 180.9,303.1 140.7,287.0\" fill=\"none\" stroke=\"#14213a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/",
+"/g",
+"g class=\"scherbe\" data-s=\"5\"",
+"g clip-path=\"url(#js5)\"",
+"use href=\"#jd\"/",
+"/g",
+"polygon points=\"275.4,260.8 247.5,281.4 238.6,318.4 209.0,341.2 209.5,342.5 209.9,344.0 211.3,345.0 296.0,382.0 377.7,413.7 450.0,458.7 445.6,389.9 440.2,318.6 450.0,242.8 393.5,243.7 335.6,248.3\" fill=\"none\" stroke=\"#14213a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/",
+"/g",
+"g class=\"scherbe\" data-s=\"6\"",
+"g clip-path=\"url(#js6)\"",
+"use href=\"#jd\"/",
+"/g",
+"polygon points=\"196.5,338.0 130.2,371.2 58.8,398.3 -10.0,441.2 -7.9,465.1 -13.3,487.9 -10.0,510.0 64.9,513.2 135.5,507.7 204.1,510.0 199.3,451.9 210.9,397.9 211.3,345.0 209.9,344.0 209.5,342.5 209.0,341.2 204.9,339.9 200.9,337.3\" fill=\"none\" stroke=\"#14213a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/",
+"/g",
+"g class=\"scherbe\" data-s=\"7\"",
+"g clip-path=\"url(#js7)\"",
+"use href=\"#jd\"/",
+"/g",
+"polygon points=\"204.1,510.0 290.1,513.8 371.3,501.5 450.0,510.0 451.5,493.7 449.8,476.9 450.0,458.7 377.7,413.7 296.0,382.0 211.3,345.0 210.9,397.9 199.3,451.9\" fill=\"none\" stroke=\"#14213a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/",
+"/g",
+"g class=\"scherbe\" data-s=\"8\"",
+"g clip-path=\"url(#js8)\"",
+"use href=\"#jd\"/",
+"/g",
+"polygon points=\"275.4,260.8 265.2,223.2 243.7,189.9 222.0,154.1 206.5,150.7 192.0,142.4 175.2,139.4 169.4,140.1 165.0,143.5 160.8,147.7 157.6,183.4 137.5,213.9 124.4,248.9 140.7,287.0 180.9,303.1 196.5,338.0 200.9,337.3 204.9,339.9 209.0,341.2 238.6,318.4 247.5,281.4\" fill=\"none\" stroke=\"#14213a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/",
+"/g",
+"/g",
+"/svg>"
+]
+};
+"use strict";
+const $=(s,e=document)=>e.querySelector(s), app=$("#app");
+const SCHWELLE=0.75, KEY="scherbengericht-v1";
+const KAT={T:"Text und Figuren",R:"Recht",G:"Glaube",H:"Heute"};
+let S={rolle:null,studium:false,uhr:true,frei:false,erg:{},urteil:"",wahl:[]};
+function sichern(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+try{const g=JSON.parse(localStorage.getItem(KEY));if(g&&typeof g==="object")S=Object.assign(S,g)}catch(e){}
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const vers=t=>esc(t).replace(/ \/ /g,"\n");
+const misch=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rolle=()=>D.rollen.find(r=>r.id===S.rolle);
+let stopUhr=()=>{};
+function zeig(html,ganz){stopUhr();app.innerHTML=ganz?html:`<main>${html}</main>`;window.scrollTo(0,0);const h=$("h1,h2",app);if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function geh(h){if(location.hash===h)leite();else location.hash=h}
+const FUSS=['<svg viewBox="0 0 40 44" aria-hidden="true"><path fill="C" d="M20 3c7 0 9 7 8 14-1 5-2 7-2 10H14c0-3-1-6-2-10C11 10 13 3 20 3zM14 30h12c1 7-1 11-6 11s-7-4-6-11z"/></svg>','<svg viewBox="0 0 40 44" aria-hidden="true"><path fill="C" d="M8 40C3 24 6 5 20 5s17 19 12 35l-8-1c3-12 2-22-4-22s-7 10-4 22z"/></svg>'];
+const fuss=(i,c)=>FUSS[i%2].replace("C",c);
+function aufgaben(L){return L.tasks.filter(t=>!t.s||S.studium)}
+function ergKey(n){return (S.studium?"s":"o")+n}
+function geschafft(n){const e=S.erg[ergKey(n)]||S.erg["s"+n]||S.erg["o"+n];return e!=null&&e>=SCHWELLE}
+function offen(n){return S.frei||n===1||geschafft(n-1)}
+function krug(){return D.krug.join("><")}
+function fuelle(){document.querySelectorAll(".scherbe").forEach(g=>{const i=+g.dataset.s;if(i<8&&geschafft(i+1))setTimeout(()=>g.classList.add("da"),120*i+150)})}
+/* ---------- Start ---------- */
+function start(){
+ zeig(`<section class="start"><div><div><h1>Scherbengericht</h1><p class="u">Ein Gerichtstag in Huisum. Das Spiel zu Kleists „Der zerbrochne Krug“</p>
+ <p>Der Richter ist der Täter. Die Zeugin schweigt. Der Krug ist hin. Sie schlüpfen in eine Figur, lösen acht Kapitel und setzen die Scherben zusammen, so weit es geht.</p>
+ <div class="reihe"><button class="knopf" data-go="#figur">${S.rolle?"Weiterspielen oder neu wählen":"Figur wählen"}</button><button class="knopf leise" data-go="#karten">Karten zum Brettspiel</button><button class="knopf leise" data-go="#archiv">Archiv</button></div>
+ <p class="erfolg">Viel Erfolg!</p></div><div>${krug()}</div></div></section>
+ <main><h2>So läuft der Gerichtstag</h2><p>Jedes Kapitel gehört zu einem Abschnitt des Dramas. Wer mindestens 75 Prozent schafft, findet eine Scherbe und öffnet das nächste Kapitel. Falsche Antworten lassen Adams Vertuschung wachsen. Steigt sie über ein Viertel, vertagt er die Sitzung, und das Kapitel beginnt von vorn.</p>
+ <p>Halten Sie die Textausgabe bereit. Das Spiel fragt nicht nach Verszahlen, aber nach genauem Lesen. Alle Verse sind am Text geprüft und nach Auftritten nachgewiesen.</p>
+ <p class="hilfe">Das Stück handelt auch von sexueller Nötigung. Kapitel 7 weist zu Beginn noch einmal darauf hin und lässt sich überspringen.</p></main>`,true);
+ document.querySelectorAll(".scherbe").forEach((g,i)=>{if(+g.dataset.s<8)setTimeout(()=>g.classList.add("da"),200+130*i)});
+}
+/* ---------- Figur ---------- */
+function figur(){
+ zeig(`<h2>Wer sind Sie heute vor Gericht?</h2><p>Ihre Figur bestimmt, aus welcher Sicht Sie die Kapitel erleben, und gibt Ihnen eine Fähigkeit. Sie steht Ihnen je Kapitel einmal zur Verfügung. Adam können Sie nicht wählen. Er ist Ihr Gegner.</p>
+ <div class="rollen" role="radiogroup" aria-label="Figur">${D.rollen.map(r=>`<button class="rolle" role="radio" aria-checked="${r.id===S.rolle}" data-r="${r.id}">${kopf(r)}<b>${esc(r.name)}</b><i>${esc(r.amt)}</i><span><strong>${esc(r.kraftname)}:</strong> ${esc(r.krafttext)}</span><span style="margin-top:.5em"><strong>Auftrag:</strong> ${esc(r.ziel)}</span></button>`).join("")}</div>
+ <fieldset><legend>Schwierigkeit</legend>
+ <label class="wahl"><input type="radio" name="s" value="0" ${S.studium?"":"checked"}><span>Oberstufe: Kernaufgaben</span></label>
+ <label class="wahl"><input type="radio" name="s" value="1" ${S.studium?"checked":""}><span>Studium: zusätzlich Fragen zu Forschung, Form und Editionsgeschichte</span></label></fieldset>
+ <fieldset><legend>Einstellungen</legend>
+ <label class="wahl"><input type="checkbox" id="uhr" ${S.uhr?"checked":""}><span>Sanduhr in Kapitel 4 (30 Sekunden je Frage)</span></label>
+ <label class="wahl"><input type="checkbox" id="frei" ${S.frei?"checked":""}><span>Alle Kapitel öffnen (für Lehrkräfte und Stationenarbeit)</span></label></fieldset>
+ <div class="reihe"><button class="knopf" id="los" ${S.rolle?"":"disabled"}>Zum Gerichtstag</button><button class="knopf leise" id="neu">Spielstand löschen</button></div>`);
+ app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{S.rolle=b.dataset.r;sichern();app.querySelectorAll("[data-r]").forEach(x=>x.setAttribute("aria-checked",x===b));$("#los").disabled=false});
+ app.querySelectorAll("[name=s]").forEach(i=>i.onchange=()=>{S.studium=i.value==="1";sichern()});
+ $("#uhr").onchange=e=>{S.uhr=e.target.checked;sichern()};$("#frei").onchange=e=>{S.frei=e.target.checked;sichern()};
+ $("#los").onclick=()=>geh("#weg");
+ let sicher=false;$("#neu").onclick=e=>{if(!sicher){sicher=true;e.target.textContent="Wirklich löschen?";return}S={rolle:null,studium:false,uhr:true,frei:false,erg:{},urteil:"",wahl:[]};sichern();figur()};
+}
+function kopf(r){const h={eve:'<path d="M22 14c12-10 28-2 24 14l-2 10H20l-2-10c-1-6 0-10 4-14z" fill="#fff"/>',licht:'<path d="M32 4l4 8h-8zM30 12h4v6h-4z" fill="#e0a33a"/>',walter:'<path d="M14 22h36l-6-10H20z" fill="#14213a"/>',marthe:'<path d="M18 20c2-14 26-14 28 0v8H18z" fill="#6f96cc"/>',ruprecht:'<path d="M18 20c0-10 28-10 28 0l4 2H14z" fill="#8a5a14"/>',brigitte:'<path d="M16 34c-2-24 34-24 32 0l-4 6H20z" fill="#4b6b2f"/>'}[r.id];
+ return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="${r.farbe}"/><path d="M12 60c2-16 38-16 40 0" fill="#fff" opacity=".9"/>${r.id==="brigitte"?h:""}<circle cx="32" cy="29" r="12" fill="#f3d9c4"/>${r.id==="brigitte"?"":h}</svg>`}
+/* ---------- Weg ---------- */
+function weg(){
+ if(!S.rolle)return figur();
+ const alle=D.level.every(l=>geschafft(l.n));
+ zeig(`<div class="karte-weg"><div><h2>Der Weg durch den Gerichtstag</h2><p>Ihre Figur: <strong>${esc(rolle().name)}</strong>. Auftrag: ${esc(rolle().ziel)}</p><ol class="spur">${D.level.map((l,i)=>`<li><div class="tritt">${fuss(i,geschafft(l.n)?"#a8321f":"#6f96cc")}</div><button class="kapitel" ${offen(l.n)?"":"disabled"} data-go="#kapitel-${l.n}"><em>${geschafft(l.n)?"Scherbe gefunden":offen(l.n)?"":"verschlossen"}</em><b>${l.n}. ${esc(l.titel)}</b><small>${esc(l.thema)} · ${esc(l.auf)}</small></button></li>`).join("")}</ol>
+ ${alle?'<button class="knopf" data-go="#schluss">Zum Schlussprotokoll</button>':""}</div>
+ <div class="krugplatz">${krug()}<p><small>${D.level.filter(l=>geschafft(l.n)).length} von 8 Scherben</small></p></div></div>`);fuelle();
+}
+/* ---------- Kapitel ---------- */
+let P=null;
+function kapitel(n){
+ const L=D.level[n-1];if(!L)return weg();if(!S.rolle)return figur();
+ if(!offen(n))return zeig(`<h2>Noch verschlossen</h2><p>Dieses Kapitel öffnet sich, sobald Sie das vorige geschafft haben. Lehrkräfte können unter „Figur“ alle Kapitel freischalten.</p><button class="knopf" data-go="#weg">Zurück zum Weg</button>`);
+ P={L,q:aufgaben(L),i:0,ok:0,wert:0,kraft:true};
+ zeig(`<section class="szene"><small>Kapitel ${n} · ${esc(L.ort)} · ${esc(L.auf)}</small><h2>${esc(L.titel)}</h2><p>${esc(L.intro)}</p><p class="ich">${esc(rolle().name)}: ${esc(L.rollen[S.rolle])}</p></section>
+ ${L.warn?`<p class="hilfe">Hilfetelefon „Gewalt gegen Frauen“: <a href="https://www.hilfetelefon.de/">116 016</a>. <button class="knopf leise" id="skip" style="margin-left:8px">Kapitel überspringen</button></p>`:""}
+ <button class="knopf" id="auf">Sitzung eröffnen</button>`);
+ $("#auf").onclick=frage;const s=$("#skip");if(s)s.onclick=()=>{S.erg[ergKey(n)]=1;sichern();geh("#weg")};
+}
+function standHtml(){const w=P.q.filter(t=>t.typ!=="szene"&&t.typ!=="text").length,v=w?Math.min(100,(P.wert-P.ok)/w*400):0;
+ return `<div class="stand"><span>Aufgabe ${P.i+1} von ${P.q.length}</span><div class="vert"><span>Adams Vertuschung</span><div role="progressbar" aria-label="Adams Vertuschung" aria-valuenow="${Math.round(v)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${v}%"></i></div></div></div>`}
+function frage(){
+ stopUhr();const t=P.q[P.i];if(!t)return ende();
+ const kraftOk=P.kraft&&t.typ!=="szene"&&t.typ!=="text"&&(rolle().kraft!=="halb"||t.typ==="mc")&&(rolle().kraft!=="hinweis"||t.h);
+ zeig(`${standHtml()}<section class="aufgabe">${t.t&&S.uhr?'<div class="uhr"><i></i></div>':""}<h2 style="font-size:1.45rem">${esc(t.f)}</h2>${t.z?`<blockquote>${vers(t.z)}</blockquote>`:""}<div id="feld"></div>
+ <div id="fb" aria-live="polite"></div><div class="reihe" id="leiste" style="margin-top:18px"></div></section>`);
+ const F=$("#feld"),leiste=$("#leiste");
+ const btn=(txt,fn,leise)=>{const b=document.createElement("button");b.className="knopf"+(leise?" leise":"");b.textContent=txt;b.onclick=fn;leiste.appendChild(b);return b};
+ let zweite=false,fertig=false;
+ const weiter=()=>{leiste.innerHTML="";btn(P.i<P.q.length-1?"Weiter":"Kapitel abschließen",()=>{P.i++;frage()}).focus()};
+ function werte(anteil,mark,zurueck){
+  stopUhr();if(fertig)return;
+  if(anteil<1&&!zweite&&P.kraft&&rolle().kraft==="zweit"){
+   P.kraft=false;zweite=true;$("#fb").innerHTML=`<div class="rueck"><b>${esc(rolle().kraftname)}</b><p>Das stimmt noch nicht ganz. ${esc(rolle().krafttext)}</p></div>`;zurueck();return}
+  fertig=true;mark();P.wert++;P.ok+=anteil;
+  $("#fb").innerHTML=`<div class="rueck ${anteil===1?"gut":"schlecht"}"><b>${anteil===1?"Zu Protokoll genommen":anteil>0?"Teilweise richtig":"Adam reibt sich die Hände"}</b><p>${esc(t.e)}</p></div>`;
+  const st=$(".stand");if(st)st.outerHTML=standHtml();weiter();
+ }
+ if(t.typ==="mc"){
+  const o=misch([...t.r.map(x=>[x,1]),...t.w.map(x=>[x,0])]);
+  F.innerHTML=o.map((x,i)=>`<button class="opt" data-i="${i}">${esc(x[0])}</button>`).join("");const B=[...F.children];
+  const mark=()=>B.forEach((b,i)=>{b.disabled=true;if(o[i][1])b.classList.add("r")});
+  B.forEach((b,i)=>b.onclick=()=>{if(fertig)return;if(!o[i][1])b.classList.add("f");werte(o[i][1],mark,()=>{b.disabled=true})});
+  if(t.t&&S.uhr){const bar=$(".uhr i"),t0=Date.now();const iv=setInterval(()=>{const r=1-(Date.now()-t0)/(t.t*1000);if(!bar.isConnected){clearInterval(iv);return}bar.style.width=Math.max(0,r*100)+"%";if(r<=0){clearInterval(iv);zweite=true;werte(0,mark,()=>{})}},120);stopUhr=()=>{clearInterval(iv);stopUhr=()=>{}}}
+  P.halb=()=>{misch(B.filter((b,i)=>!o[i][1]&&!b.disabled)).slice(0,2).forEach(b=>{b.disabled=true;b.classList.add("halb")})};
+ }else if(t.typ==="multi"){
+  const o=misch([...t.r.map(x=>[x,1]),...t.w.map(x=>[x,0])]);
+  F.innerHTML=`<p><small>Wählen Sie ${t.r.length} Antworten.</small></p>`+o.map((x,i)=>`<button class="opt" aria-pressed="false" data-i="${i}">${esc(x[0])}</button>`).join("");const B=[...F.querySelectorAll(".opt")];
+  B.forEach(b=>b.onclick=()=>{if(!fertig)b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")});
+  btn("Prüfen",()=>{let ok=0;B.forEach((b,i)=>{const p=b.getAttribute("aria-pressed")==="true";if(p)ok+=o[i][1]?1:-1});werte(Math.max(0,ok/t.r.length),()=>B.forEach((b,i)=>{b.disabled=true;if(o[i][1])b.classList.add("r");else if(b.getAttribute("aria-pressed")==="true")b.classList.add("f")}),()=>{})});
+ }else if(t.typ==="zu"){
+  const o=misch(t.items);
+  F.innerHTML=o.map((x,i)=>`<div class="zu"><label><q>${vers(x[0])}</q><select data-i="${i}"><option value="">Bitte zuordnen</option>${t.kat.map((c,j)=>`<option value="${j}">${esc(c)}</option>`).join("")}</select></label></div>`).join("");
+  btn("Prüfen",()=>{const sel=[...F.querySelectorAll("select")];if(sel.some(s=>s.value==="")){$("#fb").innerHTML='<div class="rueck"><p>Bitte ordnen Sie erst alle Zeilen zu.</p></div>';return}
+   const ok=sel.filter((s,i)=>+s.value===o[i][1]).length;werte(ok/o.length,()=>sel.forEach((s,i)=>{const r=+s.value===o[i][1];s.closest(".zu").classList.add(r?"r":"f");if(!r)s.insertAdjacentHTML("afterend",`<div>Richtig: ${esc(t.kat[o[i][1]])}</div>`);s.disabled=true}),()=>{})});
+ }else if(t.typ==="reihe"){
+  let o=misch(t.items);while(o.every((x,i)=>x===t.items[i]))o=misch(t.items);
+  const mal=(fk)=>{F.innerHTML=`<ol class="ord">${o.map((x,i)=>`<li><span>${esc(x)}</span><button data-u="${i}" aria-label="${esc(x)} nach oben" ${i?"":"disabled"}>↑</button><button data-d="${i}" aria-label="${esc(x)} nach unten" ${i<o.length-1?"":"disabled"}>↓</button></li>`).join("")}</ol>`;
+   F.querySelectorAll("button").forEach(b=>b.onclick=()=>{const u=b.dataset.u!=null,i=+(u?b.dataset.u:b.dataset.d),j=u?i-1:i+1;[o[i],o[j]]=[o[j],o[i]];mal([u?"u":"d",j])});
+   if(fk){const b=$(`[data-${fk[0]}="${fk[1]}"]`,F);if(b&&!b.disabled)b.focus()}};mal();
+  btn("Prüfen",()=>{let paare=0;for(let i=0;i<o.length-1;i++)if(t.items.indexOf(o[i])<t.items.indexOf(o[i+1]))paare++;const ganz=o.every((x,i)=>x===t.items[i]);
+   werte(ganz?1:Math.min(.75,paare/(o.length-1)*.75),()=>{F.querySelectorAll("li").forEach((l,i)=>l.classList.add(o[i]===t.items[i]?"r":"f"));F.querySelectorAll("button").forEach(b=>b.remove());if(!ganz)F.insertAdjacentHTML("beforeend",`<p><strong>Richtige Folge:</strong> ${t.items.map(esc).join(" → ")}</p>`)},()=>{})});
+ }else if(t.typ==="szene"){
+  let j=0;S.wahl=[];
+  const knoten=()=>{const k=t.knoten[j];if(!k){F.innerHTML="";$("#fb").innerHTML=`<div class="rueck"><b>Zum Nachdenken</b><p>${esc(t.e)}</p></div>`;weiter();return}
+   $("#fb").innerHTML="";F.innerHTML=`<p style="font-family:var(--titel);font-size:1.2rem">${esc(k.t)}</p>`+k.o.map((x,i)=>`<button class="opt" data-i="${i}">${esc(x[0])}</button>`).join("");
+   F.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const x=k.o[+b.dataset.i];S.wahl.push(x[0]);sichern();F.querySelectorAll(".opt").forEach(c=>c.disabled=true);b.setAttribute("aria-pressed","true");$("#fb").innerHTML=`<div class="rueck"><b>Folge</b><p>${esc(x[1])}</p></div>`;leiste.innerHTML="";btn("Weiter",()=>{leiste.innerHTML="";j++;knoten()}).focus()})};
+  knoten();
+ }else if(t.typ==="text"){
+  F.innerHTML=`<label for="ta" class="weg">Ihr Urteil</label><textarea id="ta" placeholder="Im Namen …">${esc(S.urteil)}</textarea><p><small id="wz"></small></p><fieldset><legend>Selbstprüfung</legend>${t.krit.map(k=>`<label class="wahl"><input type="checkbox"><span>${esc(k)}</span></label>`).join("")}</fieldset>`;
+  const ta=$("#ta"),z=()=>{const w=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;$("#wz").textContent=w+(w===1?" Wort":" Wörter")};z();ta.oninput=()=>{S.urteil=ta.value;sichern();z()};
+  btn("Urteil zu Protokoll geben",()=>{fertig=true;$("#fb").innerHTML=`<div class="rueck gut"><b>Das Urteil ist im Schlussprotokoll gespeichert</b><p>${esc(t.e)}</p></div>`;weiter()});
+ }
+ if(kraftOk&&rolle().kraft!=="zweit"){const b=btn(rolle().kraftname+" einsetzen",()=>{P.kraft=false;b.remove();if(rolle().kraft==="halb")P.halb();else $("#fb").innerHTML=`<div class="rueck"><b>Hinweis</b><p>${esc(t.h)}</p></div>`},true)}
+}
+function ende(){
+ const L=P.L,p=P.wert?P.ok/P.wert:1,ok=p>=SCHWELLE-1e-9,k=ergKey(L.n);
+ if(ok){S.erg[k]=Math.max(S.erg[k]||0,p);sichern()}
+ zeig(ok?`<div class="karte-weg"><div><h2>Eine Scherbe gefunden</h2><p>Sie haben ${Math.round(p*100)} Prozent erreicht. ${L.n<8?"Das nächste Kapitel ist offen.":"Der Krug steht wieder, bis auf ein Loch in der Mitte."}</p><div class="reihe">${L.n<8?`<button class="knopf" data-go="#kapitel-${L.n+1}">Kapitel ${L.n+1}: ${esc(D.level[L.n].titel)}</button>`:'<button class="knopf" data-go="#schluss">Zum Schlussprotokoll</button>'}<button class="knopf leise" data-go="#weg">Zum Weg</button></div></div><div class="krugplatz">${krug()}</div></div>`
+ :`<h2>Adam vertagt die Sitzung</h2><p>Sie haben ${Math.round(p*100)} Prozent erreicht, nötig sind 75. Die Vertuschung war schneller. Lesen Sie ${esc(L.auf)} noch einmal nach und versuchen Sie es erneut.</p><div class="reihe"><button class="knopf" id="noch">Kapitel wiederholen</button><button class="knopf leise" data-go="#archiv">Im Archiv nachlesen</button><button class="knopf leise" data-go="#weg">Zum Weg</button></div>`);
+ const n=$("#noch");if(n)n.onclick=()=>kapitel(L.n);if(ok)fuelle();
+}
+function schluss(){
+ if(!S.rolle)return figur();const n=D.level.filter(l=>geschafft(l.n)).length;
+ zeig(`<div class="karte-weg"><div><h2>Schlussprotokoll</h2><p>Figur: <strong>${esc(rolle().name)}</strong> · ${S.studium?"Studium":"Oberstufe"} · ${n} von 8 Scherben</p>
+ ${n===8?"<p>Der Krug steht wieder. Fast. „Hier grade auf dem Loch, wo jetzo nichts“ bleibt eine Lücke. Die neunte Scherbe hat nie im Spiel gelegen: Was Eve geschehen ist, lässt sich aufklären, aber nicht rückgängig machen.</p>":"<p>Es fehlen noch Scherben. Sie können das Protokoll trotzdem schon ansehen.</p>"}
+ <h3>Auftrag der Figur</h3><p>${esc(rolle().ziel)} Wie weit sind Sie damit gekommen? Schreiben Sie drei Sätze aus Sicht Ihrer Figur, am Abend dieses Tages.</p>
+ ${S.wahl.length?`<h3>Entscheidungen an Eves Stelle</h3><p>${S.wahl.map(esc).join("<br>")}</p>`:""}
+ <h3>Ihr Urteil</h3><p style="white-space:pre-line">${S.urteil?esc(S.urteil):"Noch kein Urteil geschrieben (Kapitel 8)."}</p>
+ <p class="erfolg">Viel Erfolg!</p><p class="nodruck"><small>Ihr Spielstand und Ihr Text bleiben nur in diesem Browser. Es werden keine Daten übertragen.</small></p>
+ <div class="reihe nodruck"><button class="knopf" id="dr">Protokoll drucken oder als PDF sichern</button><button class="knopf leise" data-go="#weg">Zum Weg</button></div></div><div class="krugplatz">${krug()}</div></div>`);fuelle();$("#dr").onclick=()=>window.print();
+}
+/* ---------- Karten ---------- */
+function karten(){zeig(`<h2>Karten zum Brettspiel</h2><p>Scannen Sie den QR-Code auf der Spielkarte oder wählen Sie hier die Nummer. Ohne Brett lassen sich die Karten auch als Quiz nutzen.</p><div class="reihe" style="margin-bottom:18px"><button class="knopf" id="zuf">Zufällige Karte</button></div>
+ ${Object.keys(KAT).map(c=>`<h3>${KAT[c]}</h3><div class="gitter" style="margin-bottom:24px">${D.karten.filter(k=>k.kat===c).map(k=>`<button class="mini ${c}" data-go="#${k.id}">Karte ${k.id.slice(1)}<small>${"★".repeat(k.st)}</small></button>`).join("")}</div>`).join("")}`);
+ $("#zuf").onclick=()=>geh("#"+D.karten[Math.floor(Math.random()*D.karten.length)].id)}
+function karte(id){const k=D.karten.find(x=>x.id===id);if(!k)return karten();const l=D.links[k.l];
+ zeig(`<article class="spielkarte ${k.kat}"><p style="color:#fff">${KAT[k.kat]} · Karte ${k.id.slice(1)} · ${"★".repeat(k.st)}</p><h2 class="frage">${esc(k.f)}</h2><div id="lo"><button class="knopf" id="zl" style="background:#fff;color:#14213a">Lösung zeigen</button></div></article>
+ <div class="reihe" style="justify-content:center;margin-top:20px"><button class="knopf leise" data-go="#karten">Alle Karten</button></div>`);
+ $("#zl").onclick=()=>{$("#lo").innerHTML=`<div class="loes"><p><strong>${esc(k.a)}</strong></p><p>${esc(k.m)}</p><p style="margin:0">Mehr dazu: <a href="${esc(l[2])}" target="_blank" rel="noopener">${esc(l[0])}</a></p></div>`}}
+function archiv(){const g=[...new Set(Object.values(D.links).map(l=>l[3]))];
+ zeig(`<h2>Archiv</h2><p>Dieselben Quellen wie im Manual, Stand 26. Dezember 2026.</p>${g.map(x=>`<h3>${esc(x)}</h3><ul class="archiv">${Object.values(D.links).filter(l=>l[3]===x).map(l=>`<li><a href="${esc(l[2])}" target="_blank" rel="noopener">${esc(l[0])}</a><small>${esc(l[1])}</small></li>`).join("")}</ul>`).join("")}
+ <h2 style="margin-top:1.4em">Literaturverzeichnis</h2><div class="bib">${D.bib.map(b=>`<h3>${esc(b[0])}</h3>${b[1].map(t=>`<p>${esc(t[0])}${/ISBN/.test(t[1])?"":" ISBN "+esc(t[1])+"."}</p>`).join("")}`).join("")}</div>`)}
+function leite(){const h=decodeURIComponent(location.hash.slice(1));let m;
+ if((m=h.match(/^kapitel-(\d)$/)))return kapitel(+m[1]);if(/^k\d\d$/.test(h))return karte(h);
+ ({figur,weg,karten,archiv,schluss}[h]||start)()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b&&!b.disabled)geh(b.dataset.go)});
+window.addEventListener("hashchange",leite);leite();
+</script>
+</body>
+</html>
