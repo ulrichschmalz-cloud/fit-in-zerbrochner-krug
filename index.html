@@ -102,6 +102,8 @@ footer{max-width:1060px;margin:auto;padding:20px clamp(16px,4vw,40px) 50px;color
 @media print{.kopf,.nodruck,footer,.start{display:none!important}body{background:#fff}.scherbe.da{opacity:1}}
 .bib p,.archiv li{overflow-wrap:anywhere}
 h1:focus,h2:focus{outline:none}
+.kopf button[aria-current]{color:#fff;box-shadow:inset 0 -3px 0 var(--kerze);border-radius:6px 6px 0 0}
+.hilfe p:last-child{margin:0}
 </style>
 </head>
 <body>
@@ -2500,23 +2502,22 @@ function figur(){
  app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{S.rolle=b.dataset.r;sichern();app.querySelectorAll("[data-r]").forEach(x=>x.setAttribute("aria-checked",x===b));$("#los").disabled=false});
  app.querySelectorAll("[name=s]").forEach(i=>i.onchange=()=>{S.studium=i.value==="1";sichern()});
  $("#uhr").onchange=e=>{S.uhr=e.target.checked;sichern()};$("#frei").onchange=e=>{S.frei=e.target.checked;sichern()};
- $("#los").onclick=()=>geh("#weg");
+ $("#los").onclick=()=>{const z=ziel||"#weg";ziel=null;geh(z)};
  let sicher=false;$("#neu").onclick=e=>{if(!sicher){sicher=true;e.target.textContent="Wirklich löschen?";return}S={rolle:null,studium:false,uhr:true,frei:false,erg:{},urteil:"",wahl:[]};sichern();figur()};
 }
 function kopf(r){const h={eve:'<path d="M22 14c12-10 28-2 24 14l-2 10H20l-2-10c-1-6 0-10 4-14z" fill="#fff"/>',licht:'<path d="M32 4l4 8h-8zM30 12h4v6h-4z" fill="#e0a33a"/>',walter:'<path d="M14 22h36l-6-10H20z" fill="#14213a"/>',marthe:'<path d="M18 20c2-14 26-14 28 0v8H18z" fill="#6f96cc"/>',ruprecht:'<path d="M18 20c0-10 28-10 28 0l4 2H14z" fill="#8a5a14"/>',brigitte:'<path d="M16 34c-2-24 34-24 32 0l-4 6H20z" fill="#4b6b2f"/>'}[r.id];
  return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="${r.farbe}"/><path d="M12 60c2-16 38-16 40 0" fill="#fff" opacity=".9"/>${r.id==="brigitte"?h:""}<circle cx="32" cy="29" r="12" fill="#f3d9c4"/>${r.id==="brigitte"?"":h}</svg>`}
 /* ---------- Weg ---------- */
 function weg(){
- if(!S.rolle)return figur();
- const alle=D.level.every(l=>geschafft(l.n));
- zeig(`<div class="karte-weg"><div><h2>Der Weg durch den Gerichtstag</h2><p>Ihre Figur: <strong>${esc(rolle().name)}</strong>. Auftrag: ${esc(rolle().ziel)}</p><ol class="spur">${D.level.map((l,i)=>`<li><div class="tritt">${fuss(i,geschafft(l.n)?"#a8321f":"#6f96cc")}</div><button class="kapitel" ${offen(l.n)?"":"disabled"} data-go="#kapitel-${l.n}"><em>${geschafft(l.n)?"Scherbe gefunden":offen(l.n)?"":"verschlossen"}</em><b>${l.n}. ${esc(l.titel)}</b><small>${esc(l.thema)} · ${esc(l.auf)}</small></button></li>`).join("")}</ol>
+ const r=rolle(),alle=D.level.every(l=>geschafft(l.n));
+ zeig(`<div class="karte-weg"><div><h2>Der Weg durch den Gerichtstag</h2>${r?`<p>Ihre Figur: <strong>${esc(r.name)}</strong>. Auftrag: ${esc(r.ziel)}</p>`:`<div class="hilfe"><p>Hier sehen Sie die acht Kapitel. Bevor Sie das erste öffnen, wählen Sie eine Figur.</p><button class="knopf" data-go="#figur">Figur wählen</button></div>`}<ol class="spur">${D.level.map((l,i)=>`<li><div class="tritt">${fuss(i,geschafft(l.n)?"#a8321f":"#6f96cc")}</div><button class="kapitel" ${offen(l.n)?"":"disabled"} data-go="#kapitel-${l.n}"><em>${geschafft(l.n)?"Scherbe gefunden":offen(l.n)?"":"verschlossen"}</em><b>${l.n}. ${esc(l.titel)}</b><small>${esc(l.thema)} · ${esc(l.auf)}</small></button></li>`).join("")}</ol>
  ${alle?'<button class="knopf" data-go="#schluss">Zum Schlussprotokoll</button>':""}</div>
  <div class="krugplatz">${krug()}<p><small>${D.level.filter(l=>geschafft(l.n)).length} von 8 Scherben</small></p></div></div>`);fuelle();
 }
 /* ---------- Kapitel ---------- */
-let P=null;
+let P=null,ziel=null;
 function kapitel(n){
- const L=D.level[n-1];if(!L)return weg();if(!S.rolle)return figur();
+ const L=D.level[n-1];if(!L)return weg();if(!S.rolle){ziel="#kapitel-"+n;return geh("#figur")}
  if(!offen(n))return zeig(`<h2>Noch verschlossen</h2><p>Dieses Kapitel öffnet sich, sobald Sie das vorige geschafft haben. Lehrkräfte können unter „Figur“ alle Kapitel freischalten.</p><button class="knopf" data-go="#weg">Zurück zum Weg</button>`);
  P={L,q:aufgaben(L),i:0,ok:0,wert:0,kraft:true};
  zeig(`<section class="szene"><small>Kapitel ${n} · ${esc(L.ort)} · ${esc(L.auf)}</small><h2>${esc(L.titel)}</h2><p>${esc(L.intro)}</p><p class="ich">${esc(rolle().name)}: ${esc(L.rollen[S.rolle])}</p></section>
@@ -2609,6 +2610,8 @@ function archiv(){const g=[...new Set(Object.values(D.links).map(l=>l[3]))];
  zeig(`<h2>Archiv</h2><p>Dieselben Quellen wie im Manual, Stand 26. Dezember 2026.</p>${g.map(x=>`<h3>${esc(x)}</h3><ul class="archiv">${Object.values(D.links).filter(l=>l[3]===x).map(l=>`<li><a href="${esc(l[2])}" target="_blank" rel="noopener">${esc(l[0])}</a><small>${esc(l[1])}</small></li>`).join("")}</ul>`).join("")}
  <h2 style="margin-top:1.4em">Literaturverzeichnis</h2><div class="bib">${D.bib.map(b=>`<h3>${esc(b[0])}</h3>${b[1].map(t=>`<p>${esc(t[0])}${/ISBN/.test(t[1])?"":" ISBN "+esc(t[1])+"."}</p>`).join("")}`).join("")}</div>`)}
 function leite(){const h=decodeURIComponent(location.hash.slice(1));let m;
+ const ort=/^kapitel|^schluss/.test(h)?"weg":/^k\d\d$/.test(h)?"karten":h||"start";
+ document.querySelectorAll(".kopf button").forEach(b=>b.dataset.go==="#"+ort?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  if((m=h.match(/^kapitel-(\d)$/)))return kapitel(+m[1]);if(/^k\d\d$/.test(h))return karte(h);
  ({figur,weg,karten,archiv,schluss}[h]||start)()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b&&!b.disabled)geh(b.dataset.go)});
